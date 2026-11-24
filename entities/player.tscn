@@ -119,13 +119,13 @@ color = Color(0.9384497, 0.9384497, 0.9384497, 1)
 alpha_curve = SubResource("CurveTexture_4e32s")
 turbulence_enabled = true
 
-[node name="Player" type="CharacterBody2D" unique_id=1291051950 node_paths=PackedStringArray("PlayerSprite", "PlayerCollider", "leftRaycast", "middleRaycast", "rightRaycast")]
+[node name="Player" type="CharacterBody2D" unique_id=1291051950 node_paths=PackedStringArray("player_sprite", "player_collider", "left_raycast", "middle_raycast", "right_raycast")]
 script = ExtResource("1_merdl")
-PlayerSprite = NodePath("AnimatedSprite2D")
-PlayerCollider = NodePath("CollisionShape2D")
-leftRaycast = NodePath("lCast")
-middleRaycast = NodePath("mCast")
-rightRaycast = NodePath("rCast")
+player_sprite = NodePath("AnimatedSprite2D")
+player_collider = NodePath("CollisionShape2D")
+left_raycast = NodePath("lCast")
+middle_raycast = NodePath("mCast")
+right_raycast = NodePath("rCast")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=761444590]
 position = Vector2(-0.5, -1)

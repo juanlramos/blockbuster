@@ -5,7 +5,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("bg_fade:color")
+tracks/0/path = NodePath("BgFade:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -20,7 +20,7 @@ resource_name = "fade_in"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("bg_fade:color")
+tracks/0/path = NodePath("BgFade:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -35,7 +35,7 @@ resource_name = "fade_out"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("bg_fade:color")
+tracks/0/path = NodePath("BgFade:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -52,9 +52,9 @@ _data = {
 &"fade_out": SubResource("Animation_pywll")
 }
 
-[node name="transition" type="CanvasLayer" unique_id=476105627]
+[node name="Transition" type="CanvasLayer" unique_id=476105627]
 
-[node name="bg_fade" type="ColorRect" parent="." unique_id=1492751463]
+[node name="BgFade" type="ColorRect" parent="." unique_id=1492751463]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

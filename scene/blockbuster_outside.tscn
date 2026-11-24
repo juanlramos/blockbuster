@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://bvadyc7cmn0hn" path="res://scene/transition.tscn" id="23_08d6v"]
 [ext_resource type="PackedScene" uid="uid://dskdysb8pw1uj" path="res://scene/fall_zone.tscn" id="24_aqvt4"]
 [ext_resource type="PackedScene" uid="uid://bpl0mwqt8xel1" path="res://scene/interface.tscn" id="25_0u2bg"]
-[ext_resource type="PackedScene" uid="uid://dfcso12linnqe" path="res://scene/ChangeCharTalk.tscn" id="26_2d2t1"]
+[ext_resource type="PackedScene" uid="uid://dfcso12linnqe" path="res://scene/change_char_talk.tscn" id="26_2d2t1"]
 [ext_resource type="PackedScene" uid="uid://cjwgtkgus3pbc" path="res://scene/popcorn_item.tscn" id="27_1e8m6"]
 [ext_resource type="AudioStream" uid="uid://bqk6mkd5jquyi" path="res://new_song.wav" id="28_hpuym"]
 
@@ -197,31 +197,31 @@ repeat_times = 13
 [node name="SkySprite" type="Sprite2D" parent="Sky" unique_id=787710200]
 texture = ExtResource("1_y5f6g")
 
-[node name="City_far" type="Parallax2D" parent="." unique_id=1634964762]
+[node name="CityFar" type="Parallax2D" parent="." unique_id=1634964762]
 scroll_scale = Vector2(0.2, 0.2)
 repeat_size = Vector2(384, 0)
 repeat_times = 11
 
-[node name="CitySprite" type="Sprite2D" parent="City_far" unique_id=951388458]
+[node name="CitySprite" type="Sprite2D" parent="CityFar" unique_id=951388458]
 texture = ExtResource("2_fvcl0")
 
-[node name="RoadSprite" type="Sprite2D" parent="City_far" unique_id=1677018149]
+[node name="RoadSprite" type="Sprite2D" parent="CityFar" unique_id=1677018149]
 position = Vector2(0, 100)
 texture = ExtResource("3_08d6v")
 
-[node name="City_close" type="Parallax2D" parent="." unique_id=1793665110]
+[node name="CityClose" type="Parallax2D" parent="." unique_id=1793665110]
 scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(384, 0)
 repeat_times = 12
 
-[node name="CityCloseSprite" type="Sprite2D" parent="City_close" unique_id=330946380]
+[node name="CityCloseSprite" type="Sprite2D" parent="CityClose" unique_id=330946380]
 texture = ExtResource("4_aqvt4")
 
-[node name="RoadSprite" type="Sprite2D" parent="City_close" unique_id=1629361334]
+[node name="RoadSprite" type="Sprite2D" parent="CityClose" unique_id=1629361334]
 position = Vector2(0, 110)
 texture = ExtResource("3_08d6v")
 
-[node name="Background_fade" type="TextureRect" parent="." unique_id=1795860408]
+[node name="BackgroundFade" type="TextureRect" parent="." unique_id=1795860408]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -299,29 +299,29 @@ tile_set = SubResource("TileSet_e778l")
 position = Vector2(12, 7)
 script = ExtResource("21_ngj8x")
 
-[node name="blockbuster_inside" type="Marker2D" parent="." unique_id=1777875962]
+[node name="BlockbusterInside" type="Marker2D" parent="." unique_id=1777875962]
 position = Vector2(-117, 80)
 
-[node name="transition" parent="." unique_id=476105627 instance=ExtResource("23_08d6v")]
+[node name="Transition" parent="." unique_id=476105627 instance=ExtResource("23_08d6v")]
 
-[node name="checkpoints" type="Node" parent="." unique_id=985853636]
+[node name="Checkpoints" type="Node" parent="." unique_id=985853636]
 
-[node name="checkpoint" type="Node2D" parent="checkpoints" unique_id=638762026 groups=["checkpoints"]]
+[node name="Checkpoint" type="Node2D" parent="Checkpoints" unique_id=638762026 groups=["checkpoints"]]
 position = Vector2(2297, -1)
 
-[node name="checkpoint2" type="Node2D" parent="checkpoints" unique_id=592253342 groups=["checkpoints"]]
+[node name="checkpoint2" type="Node2D" parent="Checkpoints" unique_id=592253342 groups=["checkpoints"]]
 position = Vector2(1908, 90)
 
-[node name="checkpoint6" type="Node2D" parent="checkpoints" unique_id=1954932658 groups=["checkpoints"]]
+[node name="checkpoint6" type="Node2D" parent="Checkpoints" unique_id=1954932658 groups=["checkpoints"]]
 position = Vector2(1545, 1)
 
-[node name="checkpoint3" type="Node2D" parent="checkpoints" unique_id=358933404 groups=["checkpoints"]]
+[node name="checkpoint3" type="Node2D" parent="Checkpoints" unique_id=358933404 groups=["checkpoints"]]
 position = Vector2(910, -29)
 
-[node name="checkpoint5" type="Node2D" parent="checkpoints" unique_id=474436289 groups=["checkpoints"]]
+[node name="checkpoint5" type="Node2D" parent="Checkpoints" unique_id=474436289 groups=["checkpoints"]]
 position = Vector2(909, -29)
 
-[node name="checkpoint4" type="Node2D" parent="checkpoints" unique_id=1672440733 groups=["checkpoints"]]
+[node name="checkpoint4" type="Node2D" parent="Checkpoints" unique_id=1672440733 groups=["checkpoints"]]
 position = Vector2(463, 42)
 
 [node name="FallZones" type="Node" parent="." unique_id=1605014184]
@@ -397,12 +397,12 @@ texto_da_fala = "guindaste..."
 position = Vector2(2337, -36)
 texto_da_fala = "Tenho que ir na locadora"
 
-[node name="PopCorn" type="Node" parent="." unique_id=1119874544]
+[node name="Popcorn" type="Node" parent="." unique_id=1119874544]
 
-[node name="Popcorn" parent="PopCorn" unique_id=348232282 instance=ExtResource("27_1e8m6")]
+[node name="Popcorn" parent="Popcorn" unique_id=348232282 instance=ExtResource("27_1e8m6")]
 position = Vector2(801, -19)
 
-[node name="Popcorn2" parent="PopCorn" unique_id=450202119 instance=ExtResource("27_1e8m6")]
+[node name="Popcorn2" parent="Popcorn" unique_id=450202119 instance=ExtResource("27_1e8m6")]
 position = Vector2(-596, 60)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1687265923]

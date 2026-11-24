@@ -1,8 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
-@export var PlayerSprite: AnimatedSprite2D
-@export var PlayerCollider: CollisionShape2D
+@export var player_sprite: AnimatedSprite2D
+@export var player_collider: CollisionShape2D
 
 #const SPEED = 30.0
 #const JUMP_VELOCITY = -300.0
@@ -10,10 +10,11 @@ class_name Player
 @export var max_health := 3
 var health : int
 signal health_changed(health)
+
 #movimentação
-@export var maxSpeed: float = 150.0
-@export var timeToReachMaxSpeed: float = 0.2
-@export var timeToReachZeroSpeed: float = 0.2
+@export var max_speed: float = 150.0
+@export var time_to_max_speed: float = 0.2
+@export var time_to_zero_speed: float = 0.2
 
 #onready
 @onready var fala_label: Label = $Fala
@@ -21,137 +22,137 @@ signal health_changed(health)
 
 
 #pulo
-@export var jumpHeight: float = 1
+@export var jump_height: float = 1
 
 #pulo duplo talvez
 @export var jumps: int = 1
 
 #força em que o jogador vai ser puxado para baixo
-@export var gravityScale: float = 20.0
-@export var terminalVelocity: float = 500.0
-@export var descendingGravityFactor: float = 1.3
+@export var gravity_scale: float = 20.0
+@export var terminal_velocity: float = 500.0
+@export var descending_gravity_factor: float = 1.3
 
 
 #Corte de força do pulo
-@export var shortHop: bool = true
-@export var jumpVariable: float = 2
+@export var short_hop: bool = true
+@export var jump_variable: float = 2
 
 #coyote e buffering
-@export var coyoteTime: float = 0.1
-@export var jumpBuffering: float = 0.1
+@export var coyote_time: float = 0.1
+@export var jump_buffering: float = 0.1
 
 #Corner cutting
-@export var correctionAmount: float = 1.5
-@export var leftRaycast: RayCast2D
-@export var middleRaycast: RayCast2D
-@export var rightRaycast: RayCast2D
+@export var correction_amount: float = 1.5
+@export var left_raycast: RayCast2D
+@export var middle_raycast: RayCast2D
+@export var right_raycast: RayCast2D
 
 #crouch?
 
 
 
 #variaveis
-var appliedGravity: float
-var maxSpeedLock: float
-var appliedTerminalVelocity: float
+var applied_gravity: float
+var max_speed_lock: float
+var applied_terminal_velocity: float
 
 var friction: float
 var acceleration: float
 var deceleration: float
-var instantAccel: bool = false
-var instantStop: bool = false
+var instant_accel: bool = false
+var instant_stop: bool = false
 
-var jumpMagnitude: float = 100.0
-var jumpCount: int
-var jumpWasPressed: bool = false
-var coyoteActive: bool = false
-var dashMagnitude: float
-var gravityActive: bool = true
+var jump_magnitude: float = 100.0
+var jump_count: int
+var jump_pressed: bool = false
+var coyote_active: bool = false
+var dash_magnitude: float
+var gravity_active: bool = true
 var was_on_floor: bool = true
 
-var wasMovingR: bool
-var wasPressingR: bool
-var movementInputMonitoring: Vector2 = Vector2(true, true) #movementInputMonitoring.x addresses right direction while .y addresses left direction
+var was_moving_r: bool
+var was_pressing_r: bool
+var movement_input_monitoring: Vector2 = Vector2(true, true) #movementInputMonitoring.x addresses right direction while .y addresses left direction
 
 var gdelta: float = 1
 var dset = false
 
-var colliderScaleLockY
-var colliderPosLockY
+var collider_scale_lock_y
+var collider_pos_lock_y
 
 #anim tem praticamente a mesma função anterior
 var anim
 var col
-var animScaleLock : Vector2
+var anim_scale_lock : Vector2
 
 #inputs
-var leftHold
-var leftTap
-var leftRelease
-var rightHold
-var rightTap
-var rightRelease
-var jumpTap
-var jumpRelease
+var left_hold
+var left_tap
+var left_release
+var right_hold
+var right_tap
+var right_release
+var jump_tap
+var jump_release
 
 var can_control : bool = true
 var coyote_timer_id: int = 0
 
 func _ready():
-	wasMovingR = true
-	anim = PlayerSprite
-	col = PlayerCollider
+	was_moving_r = true
+	anim = player_sprite
+	col = player_collider
 	
 	health = max_health
 	emit_signal("health_changed", health)
 	
-	_updateData()
+	_update_data()
 	
-func _updateData():
-	acceleration = maxSpeed / timeToReachMaxSpeed
-	deceleration = -maxSpeed / timeToReachZeroSpeed
+func _update_data():
+	acceleration = max_speed / time_to_max_speed
+	deceleration = -max_speed / time_to_zero_speed
 
-	jumpMagnitude = 400.0 * jumpHeight 
-	jumpCount = jumps
+	jump_magnitude = 400.0 * jump_height 
+	jump_count = jumps
 	
-	maxSpeedLock = maxSpeed
-	animScaleLock = abs(anim.scale)
-	colliderScaleLockY = col.scale.y
-	colliderPosLockY = col.position.y
+	max_speed_lock = max_speed
+	anim_scale_lock = abs(anim.scale)
+	collider_scale_lock_y = col.scale.y
+	collider_pos_lock_y = col.position.y
 	
-	maxSpeedLock = maxSpeed
+	max_speed_lock = max_speed
 	
-	animScaleLock = abs(anim.scale)
-	colliderScaleLockY = col.scale.y
-	colliderPosLockY = col.position.y
+	anim_scale_lock = abs(anim.scale)
+	collider_scale_lock_y = col.scale.y
+	collider_pos_lock_y = col.position.y
 	
-	if timeToReachMaxSpeed == 0:
-		instantAccel = true
-		timeToReachMaxSpeed = 1
-	elif timeToReachMaxSpeed < 0:
-		timeToReachMaxSpeed = abs(timeToReachMaxSpeed)
-		instantAccel = false
+	if time_to_max_speed == 0:
+		instant_accel = true
+		time_to_max_speed = 1
+	elif time_to_max_speed < 0:
+		time_to_max_speed = abs(time_to_max_speed)
+		instant_accel = false
 	else:
-		instantAccel = false
+		instant_accel = false
 		
-	if timeToReachZeroSpeed == 0:
-		instantStop = true
-		timeToReachZeroSpeed = 1
-	elif timeToReachMaxSpeed < 0:
-		timeToReachMaxSpeed = abs(timeToReachMaxSpeed)
-		instantStop = false
+	if time_to_zero_speed == 0:
+		instant_stop = true
+		time_to_zero_speed = 1
+	elif time_to_max_speed < 0:
+		time_to_max_speed = abs(time_to_max_speed)
+		instant_stop = false
 	else:
-		instantStop = false
+		instant_stop = false
 	
-	coyoteTime = abs(coyoteTime)
-	jumpBuffering = abs(jumpBuffering)
+	coyote_time = abs(coyote_time)
+	jump_buffering = abs(jump_buffering)
 	
 func _process(_delta):
 	#directions
-	if rightHold:
-		anim.scale.x = animScaleLock.x
-	if leftHold:
-		anim.scale.x = animScaleLock.x * -1
+	if right_hold:
+		anim.scale.x = anim_scale_lock.x
+	if left_hold:
+		anim.scale.x = anim_scale_lock.x * -1
 	
 	#walk
 	if abs(velocity.x) > 0.1 and is_on_floor():
@@ -182,138 +183,138 @@ func _physics_process(delta):
 	var web_build := OS.has_feature("web")
 	var joystick_left_action := "joystick_dpad_left_web" if web_build else "joystick_dpad_left_windows"
 	var joystick_right_action := "joystick_dpad_right_web" if web_build else "joystick_dpad_right_windows"
-	leftHold = Input.is_action_pressed("ui_left") or Input.is_action_pressed(joystick_left_action)
-	rightHold = Input.is_action_pressed("ui_right") or Input.is_action_pressed(joystick_right_action)
-	leftTap = Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed(joystick_left_action)
-	rightTap = Input.is_action_just_pressed("ui_right") or Input.is_action_just_pressed(joystick_right_action)
-	leftRelease = Input.is_action_just_released("ui_left") or Input.is_action_just_released(joystick_left_action)
-	rightRelease = Input.is_action_just_released("ui_right") or Input.is_action_just_released(joystick_right_action)
+	left_hold = Input.is_action_pressed("ui_left") or Input.is_action_pressed(joystick_left_action)
+	right_hold = Input.is_action_pressed("ui_right") or Input.is_action_pressed(joystick_right_action)
+	left_tap = Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed(joystick_left_action)
+	right_tap = Input.is_action_just_pressed("ui_right") or Input.is_action_just_pressed(joystick_right_action)
+	left_release = Input.is_action_just_released("ui_left") or Input.is_action_just_released(joystick_left_action)
+	right_release = Input.is_action_just_released("ui_right") or Input.is_action_just_released(joystick_right_action)
 	var joystick_jump_action := "pulo_joystick_web" if web_build else "pulo_joystick_windows"
-	jumpTap = Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed(joystick_jump_action)
-	jumpRelease = Input.is_action_just_released("ui_accept") or Input.is_action_just_released(joystick_jump_action)
+	jump_tap = Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed(joystick_jump_action)
+	jump_release = Input.is_action_just_released("ui_accept") or Input.is_action_just_released(joystick_jump_action)
 	
 	#movimento direita e esquerda
-	if rightHold and leftHold and movementInputMonitoring:
-		if !instantStop:
+	if right_hold and left_hold and movement_input_monitoring:
+		if !instant_stop:
 			_decelerate(delta, false)
 		else:
 			velocity.x = -0.1
-	elif rightHold and movementInputMonitoring.x:
-		if velocity.x > maxSpeed or instantAccel:
-			velocity.x = maxSpeed
+	elif right_hold and movement_input_monitoring.x:
+		if velocity.x > max_speed or instant_accel:
+			velocity.x = max_speed
 		else:
 			velocity.x += acceleration * delta
 		if velocity.x < 0:
-			if !instantStop:
+			if !instant_stop:
 				_decelerate(delta, false)
 			else:
 				velocity.x = -0.1
-	elif leftHold and movementInputMonitoring.y:
-		if velocity.x < -maxSpeed or instantAccel:
-			velocity.x = -maxSpeed
+	elif left_hold and movement_input_monitoring.y:
+		if velocity.x < -max_speed or instant_accel:
+			velocity.x = -max_speed
 		else:
 			velocity.x -= acceleration * delta
 		if velocity.x > 0:
-			if !instantStop:
+			if !instant_stop:
 				_decelerate(delta, false)
 			else:
 				velocity.x = 0.1
 	
 	if velocity.x > 0:
-		wasMovingR = true
+		was_moving_r = true
 	elif velocity.x < 0:
-		wasMovingR = false
+		was_moving_r = false
 		
-	if rightTap:
-		wasPressingR = true
-	if leftTap:
-		wasPressingR = false
+	if right_tap:
+		was_pressing_r = true
+	if left_tap:
+		was_pressing_r = false
 	
 	#particulas no pe
 	dust_particles.emitting = abs(velocity.x) > 10 and is_on_floor()
 	
-	maxSpeed = maxSpeedLock
-	col.scale.y = colliderScaleLockY
-	col.position.y = colliderPosLockY
+	max_speed = max_speed_lock
+	col.scale.y = collider_scale_lock_y
+	col.position.y = collider_pos_lock_y
 	
-	if !(leftHold or rightHold):
-		if !instantStop:
+	if !(left_hold or right_hold):
+		if !instant_stop:
 			_decelerate(delta, false)
 		else:
 			velocity.x = 0
 
 	#pulo
 	if velocity.y > 0:
-		appliedGravity = gravityScale * descendingGravityFactor * 60
+		applied_gravity = gravity_scale * descending_gravity_factor * 60
 	else:
-		appliedGravity = gravityScale * 60
+		applied_gravity = gravity_scale * 60
 	
-	if gravityActive:
+	if gravity_active:
 		if not is_on_floor():
-			velocity.y += appliedGravity * delta
+			velocity.y += applied_gravity * delta
 		else:
 			velocity.y = 0.0
 
-		if velocity.y > terminalVelocity:
-			velocity.y = terminalVelocity
+		if velocity.y > terminal_velocity:
+			velocity.y = terminal_velocity
 
-	if shortHop and jumpRelease and velocity.y < 0:
-		velocity.y = velocity.y / jumpVariable
+	if short_hop and jump_release and velocity.y < 0:
+		velocity.y = velocity.y / jump_variable
 		
 	var just_left_floor = was_on_floor and not is_on_floor()
 	
 	if is_on_floor():
-		jumpCount = jumps
-		coyoteActive = true
+		jump_count = jumps
+		coyote_active = true
 		was_on_floor = true
-		if jumpWasPressed:
+		if jump_pressed:
 			_jump()
 	else:
-		if just_left_floor and coyoteTime > 0:
-			_coyoteTime()
+		if just_left_floor and coyote_time > 0:
+			_coyote_time()
 		
 		was_on_floor = false
 
-	if jumpTap:
-		if coyoteActive:
-			coyoteActive = false
+	if jump_tap:
+		if coyote_active:
+			coyote_active = false
 			_jump()
-		if jumpBuffering > 0:
-			jumpWasPressed = true
-			_bufferJump()
-		elif jumpBuffering == 0 and coyoteTime == 0 and is_on_floor():
+		if jump_buffering > 0:
+			jump_pressed = true
+			_buffer_jump()
+		elif jump_buffering == 0 and coyote_time == 0 and is_on_floor():
 			_jump()
 	
 	#corner cutting
-	if velocity.y < 0 and leftRaycast.is_colliding() and !rightRaycast.is_colliding() and !middleRaycast.is_colliding():
-		position.x += correctionAmount
-	if velocity.y < 0 and !leftRaycast.is_colliding() and rightRaycast.is_colliding() and !middleRaycast.is_colliding():
-		position.x -= correctionAmount
+	if velocity.y < 0 and left_raycast.is_colliding() and !right_raycast.is_colliding() and !middle_raycast.is_colliding():
+		position.x += correction_amount
+	if velocity.y < 0 and !left_raycast.is_colliding() and right_raycast.is_colliding() and !middle_raycast.is_colliding():
+		position.x -= correction_amount
 	
 	move_and_slide()
 	
-func _bufferJump():
-	await get_tree().create_timer(jumpBuffering).timeout
-	jumpWasPressed = false
+func _buffer_jump():
+	await get_tree().create_timer(jump_buffering).timeout
+	jump_pressed = false
 	
-func _coyoteTime():
+func _coyote_time():
 	coyote_timer_id += 1
 	var current_id = coyote_timer_id
 	
-	await get_tree().create_timer(coyoteTime).timeout
+	await get_tree().create_timer(coyote_time).timeout
 	
 	if current_id == coyote_timer_id:
-		coyoteActive = false
+		coyote_active = false
 		
 func _jump():
-	if jumpCount > 0:
-		velocity.y = -jumpMagnitude
-		jumpCount += -1
-		jumpWasPressed = false
+	if jump_count > 0:
+		velocity.y = -jump_magnitude
+		jump_count += -1
+		jump_pressed = false
 	
-func _inputPauseReset(time):
+func _input_pause_reset(time):
 	await get_tree().create_timer(time).timeout
-	movementInputMonitoring = Vector2(true, true)
+	movement_input_monitoring = Vector2(true, true)
 	
 func _decelerate(delta, vertical):
 	if !vertical:
@@ -326,12 +327,12 @@ func _decelerate(delta, vertical):
 	elif vertical and velocity.y > 0:
 		velocity.y += deceleration * delta
 	
-func _pauseGravity(time):
-	gravityActive = false
+func _pause_gravity(time):
+	gravity_active = false
 	await get_tree().create_timer(time).timeout
-	gravityActive = true
+	gravity_active = true
 	
-func _placeHolder():
+func _place_holder():
 	print("")
 
 func handle_fall() -> void:
