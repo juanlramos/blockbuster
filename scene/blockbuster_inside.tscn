@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dpd5hfkfr25m3" path="res://sprites/map/inside blockbuster/wall_floor_blockbuster.png" id="10_flufw"]
 [ext_resource type="Texture2D" uid="uid://cjsnrc7k8dhle" path="res://sprites/map/inside blockbuster/chain(out of order).png" id="10_wxkx7"]
 [ext_resource type="Script" uid="uid://vkd4kw1vu6sn" path="res://scripts/camera_inside.gd" id="11_camera"]
+[ext_resource type="PackedScene" uid="uid://bpl0mwqt8xel1" path="res://scene/interface.tscn" id="12_interface"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qptcs"]
 texture = ExtResource("10_flufw")
@@ -79,6 +80,12 @@ size = Vector2(46, 160)
 size = Vector2(46, 192)
 
 [node name="BlockbusterInside" type="Node2D" unique_id=809494616]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1100943289]
+
+[node name="Interface" parent="CanvasLayer" unique_id=1503108700 instance=ExtResource("12_interface")]
+offset_top = 1.0
+offset_bottom = 1.0
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1293365181]
 position = Vector2(-0.50000715, -86)
