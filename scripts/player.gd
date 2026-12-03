@@ -103,7 +103,11 @@ func _ready():
 	anim = player_sprite
 	col = player_collider
 	
-	health = max_health
+	if get_tree().has_meta("player_health"):
+		health = int(get_tree().get_meta("player_health"))
+		get_tree().remove_meta("player_health")
+	else:
+		health = max_health
 	emit_signal("health_changed", health)
 	
 	_update_data()
