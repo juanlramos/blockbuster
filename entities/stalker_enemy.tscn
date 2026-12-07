@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cv2suya2p7scs"]
+
+[ext_resource type="Script" uid="uid://dp3rxl68ojq4n" path="res://scripts/stalker_enemy.gd" id="1_5qq1s"]
+[ext_resource type="Texture2D" uid="uid://bktwpa3pusc4l" path="res://sprites/enemies/Jack/JackJump/JackJump1.png" id="1_ljlql"]
+[ext_resource type="Texture2D" uid="uid://dsrar0nuuv3rq" path="res://sprites/enemies/Jack/JackJump/JackJump2.png" id="2_5qq1s"]
+[ext_resource type="Texture2D" uid="uid://ctrnx5sd18727" path="res://sprites/enemies/Jack/jackAttack/JackAttack1.png" id="2_siiif"]
+[ext_resource type="Texture2D" uid="uid://dcxinh6nknxjf" path="res://sprites/enemies/Jack/JackJump/JackJump3.png" id="3_jsaf2"]
+[ext_resource type="Texture2D" uid="uid://du5h4ef7y4pij" path="res://sprites/enemies/Jack/jackAttack/JackAttack2.png" id="3_w73up"]
+[ext_resource type="Texture2D" uid="uid://bnlxwloliydyv" path="res://sprites/enemies/Jack/jackAttack/JackAttack3.png" id="4_7ghkv"]
+[ext_resource type="Texture2D" uid="uid://b7ky6n8nppix0" path="res://sprites/enemies/Jack/JackRun/jack1.png" id="4_vfj7y"]
+[ext_resource type="Texture2D" uid="uid://lpegap78t0wy" path="res://sprites/enemies/Jack/JackRun/jack2.png" id="5_ne8aa"]
+[ext_resource type="Texture2D" uid="uid://dww0xml5l5ohi" path="res://sprites/enemies/Jack/jackIdle/JackIdle1.png" id="5_vi251"]
+[ext_resource type="Texture2D" uid="uid://csnx0yi1rc6t" path="res://sprites/enemies/Jack/JackRun/jack3.png" id="6_5f3ve"]
+[ext_resource type="Texture2D" uid="uid://budrlxsgu6cg5" path="res://sprites/enemies/Jack/jackIdle/JackIdle2.png" id="6_30hrk"]
+[ext_resource type="Texture2D" uid="uid://cxybl7x3yvcrh" path="res://sprites/enemies/Jack/JackRun/jack4.png" id="7_t3qxj"]
+[ext_resource type="Texture2D" uid="uid://b6b78aclhxm1l" path="res://sprites/enemies/Jack/jackIdle/JackIdle3.png" id="7_yj6it"]
+[ext_resource type="Texture2D" uid="uid://cwj66w3ttsdm" path="res://sprites/enemies/Jack/JackRun/jack5.png" id="8_siiif"]
+[ext_resource type="Texture2D" uid="uid://din8g2q8qd574" path="res://sprites/enemies/Jack/JackRun/jack6.png" id="9_w73up"]
+[ext_resource type="Texture2D" uid="uid://b08s035ayi81o" path="res://sprites/enemies/Jack/JackRun/jack7.png" id="10_7ghkv"]
+[ext_resource type="Texture2D" uid="uid://sg0m05ui2e2l" path="res://sprites/enemies/Jack/JackRun/jack8.png" id="11_vi251"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j4yq4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_siiif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w73up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7ghkv")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_vi251")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_30hrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yj6it")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ljlql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5qq1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jsaf2")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vfj7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ne8aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5f3ve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t3qxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_siiif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_w73up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7ghkv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vi251")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6fb3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
+size = Vector2(32, 19)
+
+[node name="StalkerEnemy" type="CharacterBody2D" unique_id=98249305]
+script = ExtResource("1_5qq1s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646762146]
+sprite_frames = SubResource("SpriteFrames_j4yq4")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782533483]
+shape = SubResource("CapsuleShape2D_g6fb3")
+
+[node name="Timer" type="Timer" parent="." unique_id=473722632]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1743763995]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=845038332]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_g6fb3")

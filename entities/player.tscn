@@ -119,7 +119,7 @@ color = Color(0.9384497, 0.9384497, 0.9384497, 1)
 alpha_curve = SubResource("CurveTexture_4e32s")
 turbulence_enabled = true
 
-[node name="Player" type="CharacterBody2D" unique_id=1291051950 node_paths=PackedStringArray("player_sprite", "player_collider", "left_raycast", "middle_raycast", "right_raycast")]
+[node name="Player" type="CharacterBody2D" unique_id=1291051950 node_paths=PackedStringArray("player_sprite", "player_collider", "left_raycast", "middle_raycast", "right_raycast") groups=["player"]]
 script = ExtResource("1_merdl")
 player_sprite = NodePath("AnimatedSprite2D")
 player_collider = NodePath("CollisionShape2D")
@@ -133,7 +133,7 @@ shape = SubResource("CapsuleShape2D_0i614")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=160013896]
 sprite_frames = SubResource("SpriteFrames_e778l")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1470394629]
