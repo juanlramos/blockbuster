@@ -127,8 +127,9 @@ shape = SubResource("CapsuleShape2D_g6fb3")
 
 [node name="Timer" type="Timer" parent="." unique_id=473722632]
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1743763995]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1743763995 node_paths=PackedStringArray("enemy")]
 script = ExtResource("19_w73up")
+enemy = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=845038332]
 position = Vector2(0, 0.5)
@@ -144,3 +145,7 @@ label_settings = SubResource("LabelSettings_siiif")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="WallRayCast" type="RayCast2D" parent="." unique_id=1336551621]
+position = Vector2(0, 14)
+target_position = Vector2(15, 0)

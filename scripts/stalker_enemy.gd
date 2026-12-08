@@ -20,7 +20,7 @@ var player: Player
 var player_in_area: bool = false
 
 @export var jump_velocity: float = -340.0
-@onready var wall_raycast: RayCast2D = $WallRaycast
+@onready var wall_raycast: RayCast2D = $WallRayCast
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
