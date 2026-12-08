@@ -80,7 +80,7 @@ func handle_animation() -> void:
 		taking_damage = false
 	elif not dead and not taking_damage and dealing_damage:
 		anim_sprite.play("attack")
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.6).timeout
 		dealing_damage = false
 	elif dead and is_roaming:
 		is_roaming = false
