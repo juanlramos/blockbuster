@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bm6xn7r4m8lp2"]
+
+[ext_resource type="Script" uid="uid://x7thmbntsryb" path="res://scripts/enemy_jump.gd" id="1_5b12v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
+
+[node name="EnemyJump" type="Area2D" unique_id=1378605014]
+script = ExtResource("1_5b12v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1897459507]
+shape = SubResource("RectangleShape2D_g6fb3")

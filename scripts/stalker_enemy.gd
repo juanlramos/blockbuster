@@ -19,13 +19,20 @@ var dir: Vector2 = Vector2.RIGHT
 var player: Player
 var player_in_area: bool = false
 
+@export var jump_velocity: float = -340.0
+@onready var wall_raycast: RayCast2D = $WallRaycast
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _physics_process(delta: float) -> void:
+	if wall_raycast:
+		wall_raycast.target_position.x = abs(wall_raycast.target_position.x) * sign(dir.x if dir.x != 0.0 else 1.0)
+
 	if not is_on_floor():
 		velocity.y += gravity * delta
-		velocity.x = 0.0
+	elif wall_raycast and wall_raycast.is_colliding() and not dead and not taking_damage and not dealing_damage:
+		velocity.y = jump_velocity
 
 	move(delta)
 	handle_animation()
@@ -93,4 +100,8 @@ func handle_death() -> void:
 
 func attack():
 	dealing_damage = true
-	
+
+func jump() -> void:
+	if is_on_floor() and not dead and not taking_damage and not dealing_damage:
+		velocity.y = jump_velocity
+		
