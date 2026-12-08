@@ -7,9 +7,12 @@ class_name Player
 #const SPEED = 30.0
 #const JUMP_VELOCITY = -300.0
 
-@export var max_health := 3
+@export var start_health := 3
 var health : int
 signal health_changed(health)
+
+var cd : int = 0
+signal cd_changed(cd)
 
 #movimentação
 @export var max_speed: float = 150.0
@@ -46,6 +49,9 @@ signal health_changed(health)
 @export var left_raycast: RayCast2D
 @export var middle_raycast: RayCast2D
 @export var right_raycast: RayCast2D
+
+@export var tutorial: bool = true
+
 
 #crouch?
 
@@ -107,8 +113,11 @@ func _ready():
 		health = int(get_tree().get_meta("player_health"))
 		get_tree().remove_meta("player_health")
 	else:
-		health = max_health
+		health = start_health
+		
 	emit_signal("health_changed", health)
+	
+	emit_signal("cd_changed", cd)
 	
 	_update_data()
 	
@@ -373,9 +382,16 @@ func change_talk(novo_texto: String) -> void:
 func lose_health():
 	health -= 1
 	emit_signal("health_changed", health)
-	if health == 0:
-		change_talk("Não da pra morrer no tutorial né") 
-
+	if health == 0 and tutorial:
+		change_talk("Não da pra morrer no tutorial né")
+	elif health == 0:
+		change_talk("Morreu")
+	else:
+		velocity.y = -jump_magnitude * 0.6
 func health_collected():
 	health += 1
 	emit_signal("health_changed", health)
+
+func cd_collected():
+	cd += 1
+	emit_signal("cd_changed", cd)

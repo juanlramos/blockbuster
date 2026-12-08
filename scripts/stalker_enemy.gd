@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	handle_animation()
 	move_and_slide()
 
-func move(delta: float) -> void:
+func move(_delta: float) -> void:
 	if forever_chase:
 		player_in_area = true
 
@@ -90,3 +90,7 @@ func handle_animation() -> void:
 
 func handle_death() -> void:
 	queue_free()
+
+func attack():
+	dealing_damage = true
+	

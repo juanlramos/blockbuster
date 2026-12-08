@@ -8,16 +8,19 @@
 [ext_resource type="Texture2D" uid="uid://du5h4ef7y4pij" path="res://sprites/enemies/Jack/jackAttack/JackAttack2.png" id="3_w73up"]
 [ext_resource type="Texture2D" uid="uid://bnlxwloliydyv" path="res://sprites/enemies/Jack/jackAttack/JackAttack3.png" id="4_7ghkv"]
 [ext_resource type="Texture2D" uid="uid://b7ky6n8nppix0" path="res://sprites/enemies/Jack/JackRun/jack1.png" id="4_vfj7y"]
+[ext_resource type="Texture2D" uid="uid://ccevrkjomkv33" path="res://sprites/enemies/Jack/jackAttack/JackAttack4.png" id="5_30hrk"]
 [ext_resource type="Texture2D" uid="uid://lpegap78t0wy" path="res://sprites/enemies/Jack/JackRun/jack2.png" id="5_ne8aa"]
 [ext_resource type="Texture2D" uid="uid://dww0xml5l5ohi" path="res://sprites/enemies/Jack/jackIdle/JackIdle1.png" id="5_vi251"]
 [ext_resource type="Texture2D" uid="uid://csnx0yi1rc6t" path="res://sprites/enemies/Jack/JackRun/jack3.png" id="6_5f3ve"]
 [ext_resource type="Texture2D" uid="uid://budrlxsgu6cg5" path="res://sprites/enemies/Jack/jackIdle/JackIdle2.png" id="6_30hrk"]
+[ext_resource type="Texture2D" uid="uid://coi0lu541t7as" path="res://sprites/enemies/Jack/jackAttack/JackAttack5.png" id="6_yj6it"]
 [ext_resource type="Texture2D" uid="uid://cxybl7x3yvcrh" path="res://sprites/enemies/Jack/JackRun/jack4.png" id="7_t3qxj"]
 [ext_resource type="Texture2D" uid="uid://b6b78aclhxm1l" path="res://sprites/enemies/Jack/jackIdle/JackIdle3.png" id="7_yj6it"]
 [ext_resource type="Texture2D" uid="uid://cwj66w3ttsdm" path="res://sprites/enemies/Jack/JackRun/jack5.png" id="8_siiif"]
 [ext_resource type="Texture2D" uid="uid://din8g2q8qd574" path="res://sprites/enemies/Jack/JackRun/jack6.png" id="9_w73up"]
 [ext_resource type="Texture2D" uid="uid://b08s035ayi81o" path="res://sprites/enemies/Jack/JackRun/jack7.png" id="10_7ghkv"]
 [ext_resource type="Texture2D" uid="uid://sg0m05ui2e2l" path="res://sprites/enemies/Jack/JackRun/jack8.png" id="11_vi251"]
+[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://entities/attack.gd" id="19_w73up"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4yq4"]
 animations = [{
@@ -30,8 +33,14 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_7ghkv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_30hrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yj6it")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -98,12 +107,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
 size = Vector2(32, 19)
 
+[sub_resource type="SystemFont" id="SystemFont_j4yq4"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_siiif"]
+font = SubResource("SystemFont_j4yq4")
+font_size = 3
+
 [node name="StalkerEnemy" type="CharacterBody2D" unique_id=98249305]
 script = ExtResource("1_5qq1s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646762146]
 sprite_frames = SubResource("SpriteFrames_j4yq4")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782533483]
@@ -112,7 +128,19 @@ shape = SubResource("CapsuleShape2D_g6fb3")
 [node name="Timer" type="Timer" parent="." unique_id=473722632]
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1743763995]
+script = ExtResource("19_w73up")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=845038332]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_g6fb3")
+
+[node name="Fala" type="Label" parent="." unique_id=32322242]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -24.0
+offset_top = -25.0
+offset_right = 24.0
+offset_bottom = -18.0
+label_settings = SubResource("LabelSettings_siiif")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

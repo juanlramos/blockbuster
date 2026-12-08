@@ -27,7 +27,6 @@
 [ext_resource type="PackedScene" uid="uid://bpl0mwqt8xel1" path="res://scene/interface.tscn" id="25_0u2bg"]
 [ext_resource type="PackedScene" uid="uid://dfcso12linnqe" path="res://scene/change_char_talk.tscn" id="26_2d2t1"]
 [ext_resource type="PackedScene" uid="uid://cjwgtkgus3pbc" path="res://scene/popcorn_item.tscn" id="27_1e8m6"]
-[ext_resource type="PackedScene" uid="uid://cv2suya2p7scs" path="res://entities/stalker_enemy.tscn" id="28_hpuym"]
 
 [sub_resource type="Gradient" id="Gradient_ux4dc"]
 offsets = PackedFloat32Array(0.054054055, 0.44339624, 0.7264151, 1)
@@ -407,6 +406,3 @@ position = Vector2(-596, 60)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1687265923]
 volume_db = -15.0
-
-[node name="StalkerEnemy" parent="." unique_id=98249305 instance=ExtResource("28_hpuym")]
-position = Vector2(2223, 17)
