@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://duybdmkg88w88"]
+
+[ext_resource type="Script" uid="uid://bhv1islm43xxw" path="res://scripts/title_screen.gd" id="1_6vh6m"]
+[ext_resource type="Texture2D" uid="uid://bf5w48k23ja20" path="res://sprites/map/sky.png" id="2_y341b"]
+[ext_resource type="Texture2D" uid="uid://7mhq030wchxk" path="res://sprites/map/City_background.png" id="3_wafpj"]
+[ext_resource type="Texture2D" uid="uid://cyiqi7jcbjcqg" path="res://sprites/map/City_mid.png" id="4_pi7pj"]
+[ext_resource type="Texture2D" uid="uid://3vdg1c2iduxm" path="res://sprites/map/locadora.png" id="5_bdojo"]
+[ext_resource type="Theme" uid="uid://key04vlavuoa" path="res://Templates/new_theme.tres" id="9_1bv0l"]
+[ext_resource type="PackedScene" uid="uid://q2pyqjt56po6" path="res://entities/player_title.tscn" id="10_r2gv8"]
+
+[sub_resource type="Gradient" id="Gradient_ux4dc"]
+offsets = PackedFloat32Array(0.054054055, 0.44339624, 0.7264151, 1)
+colors = PackedColorArray(0, 0, 0, 0.7058824, 0.07058824, 0.22352941, 0.25882354, 0.2509804, 0.023529412, 0.07058824, 0.08235294, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_miuoy"]
+gradient = SubResource("Gradient_ux4dc")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j4yq4"]
+size = Vector2(614, 21.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbyiy"]
+size = Vector2(23, 237.5)
+
+[node name="TitleScreen" type="Control" unique_id=307960853]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6vh6m")
+
+[node name="Ceu" type="TextureRect" parent="." unique_id=1376160617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_y341b")
+
+[node name="Fundo1" type="TextureRect" parent="." unique_id=482263492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_wafpj")
+
+[node name="Fundo2" type="TextureRect" parent="." unique_id=1895784834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_pi7pj")
+
+[node name="BackgroundFade" type="TextureRect" parent="." unique_id=707380954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_miuoy")
+
+[node name="Locadora" type="TextureRect" parent="." unique_id=499555669]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 56.0
+offset_right = 379.0
+offset_bottom = 216.0
+texture = ExtResource("5_bdojo")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=306020357]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 70.0
+offset_right = 105.0
+offset_bottom = 215.0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=672292166]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1780180092]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1140953266]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1146680678]
+layout_mode = 2
+theme = ExtResource("9_1bv0l")
+text = "Start"
+
+[node name="CreditoButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=848904888]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("9_1bv0l")
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=386276774]
+layout_mode = 2
+theme = ExtResource("9_1bv0l")
+text = "Quit
+
+"
+
+[node name="MainPicture" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=320661008]
+layout_mode = 2
+
+[node name="Player" parent="." unique_id=1291051950 instance=ExtResource("10_r2gv8")]
+position = Vector2(288, 198)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1095199303]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=207420980]
+position = Vector2(195, 226.75)
+shape = SubResource("RectangleShape2D_j4yq4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1962062135]
+position = Vector2(-101.5, 118.75)
+shape = SubResource("RectangleShape2D_rbyiy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=406436052]
+position = Vector2(492, 116)
+shape = SubResource("RectangleShape2D_rbyiy")
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/CreditoButton" to="." method="_on_credito_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

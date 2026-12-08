@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://din8g2q8qd574" path="res://sprites/enemies/Jack/JackRun/jack6.png" id="9_w73up"]
 [ext_resource type="Texture2D" uid="uid://b08s035ayi81o" path="res://sprites/enemies/Jack/JackRun/jack7.png" id="10_7ghkv"]
 [ext_resource type="Texture2D" uid="uid://sg0m05ui2e2l" path="res://sprites/enemies/Jack/JackRun/jack8.png" id="11_vi251"]
-[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://entities/attack.gd" id="19_w73up"]
+[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://scripts/attack.gd" id="19_w73up"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4yq4"]
 animations = [{
