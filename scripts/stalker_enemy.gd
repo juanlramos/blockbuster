@@ -19,19 +19,26 @@ var dir: Vector2 = Vector2.RIGHT
 var player: Player
 var player_in_area: bool = false
 
+@export var jump_velocity: float = -340.0
+@onready var wall_raycast: RayCast2D = $WallRayCast
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
 
 func _physics_process(delta: float) -> void:
+	if wall_raycast:
+		wall_raycast.target_position.x = abs(wall_raycast.target_position.x) * sign(dir.x if dir.x != 0.0 else 1.0)
+
 	if not is_on_floor():
 		velocity.y += gravity * delta
-		velocity.x = 0.0
+	elif wall_raycast and wall_raycast.is_colliding() and not dead and not taking_damage and not dealing_damage:
+		velocity.y = jump_velocity
 
 	move(delta)
 	handle_animation()
 	move_and_slide()
 
-func move(delta: float) -> void:
+func move(_delta: float) -> void:
 	if forever_chase:
 		player_in_area = true
 
@@ -80,7 +87,7 @@ func handle_animation() -> void:
 		taking_damage = false
 	elif not dead and not taking_damage and dealing_damage:
 		anim_sprite.play("attack")
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.6).timeout
 		dealing_damage = false
 	elif dead and is_roaming:
 		is_roaming = false
@@ -90,3 +97,11 @@ func handle_animation() -> void:
 
 func handle_death() -> void:
 	queue_free()
+
+func attack():
+	dealing_damage = true
+
+func jump() -> void:
+	if is_on_floor() and not dead and not taking_damage and not dealing_damage:
+		velocity.y = jump_velocity
+		

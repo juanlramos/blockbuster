@@ -137,7 +137,6 @@ animation = &"jump"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1470394629]
-visible = false
 
 [node name="lCast" type="RayCast2D" parent="." unique_id=1317917986]
 target_position = Vector2(0, -25)

@@ -7,9 +7,12 @@ class_name Player
 #const SPEED = 30.0
 #const JUMP_VELOCITY = -300.0
 
-@export var max_health := 3
+@export var start_health := 3
 var health : int
 signal health_changed(health)
+
+var cd : int = 0
+signal cd_changed(cd)
 
 #movimentação
 @export var max_speed: float = 150.0
@@ -47,6 +50,9 @@ signal health_changed(health)
 @export var middle_raycast: RayCast2D
 @export var right_raycast: RayCast2D
 
+@export var tutorial: bool = true
+
+
 #crouch?
 
 
@@ -72,13 +78,18 @@ var was_on_floor: bool = true
 
 var was_moving_r: bool
 var was_pressing_r: bool
-var movement_input_monitoring: Vector2 = Vector2(true, true) #movementInputMonitoring.x addresses right direction while .y addresses left direction
+var movement_input_monitoring: Vector2 = Vector2(true, true)
 
 var gdelta: float = 1
 var dset = false
 
 var collider_scale_lock_y
 var collider_pos_lock_y
+
+
+var damage_hop_velocity: float = 0.0
+@export var invulnerability_time: float = 1.0
+var is_invulnerable: bool = false
 
 #anim tem praticamente a mesma função anterior
 var anim
@@ -107,8 +118,11 @@ func _ready():
 		health = int(get_tree().get_meta("player_health"))
 		get_tree().remove_meta("player_health")
 	else:
-		health = max_health
+		health = start_health
+		
 	emit_signal("health_changed", health)
+	
+	emit_signal("cd_changed", cd)
 	
 	_update_data()
 	
@@ -294,7 +308,13 @@ func _physics_process(delta):
 		position.x += correction_amount
 	if velocity.y < 0 and !left_raycast.is_colliding() and right_raycast.is_colliding() and !middle_raycast.is_colliding():
 		position.x -= correction_amount
-	
+		
+	if damage_hop_velocity != 0.0:
+		velocity.y = damage_hop_velocity
+		damage_hop_velocity = 0.0
+		was_on_floor = false
+		coyote_active = false
+		
 	move_and_slide()
 	
 func _buffer_jump():
@@ -371,11 +391,45 @@ func change_talk(novo_texto: String) -> void:
 	fala_label.text = novo_texto
 
 func lose_health():
+	if is_invulnerable:
+		return
+
 	health -= 1
 	emit_signal("health_changed", health)
-	if health == 0:
-		change_talk("Não da pra morrer no tutorial né") 
 
+	if health == 0 and tutorial:
+		change_talk("Não da pra morrer no tutorial né")
+	elif health == 0:
+		change_talk("Morreu")
+	else:
+		damage_hop_velocity = -jump_magnitude * 0.6
+		if is_on_floor():
+			position.y -= 1.0
+
+	if health > 0:
+		_start_invulnerability(invulnerability_time)
+		
 func health_collected():
 	health += 1
 	emit_signal("health_changed", health)
+
+func cd_collected():
+	cd += 1
+	emit_signal("cd_changed", cd)
+
+func _start_invulnerability(duration: float) -> void:
+	is_invulnerable = true
+	var elapsed := 0.0
+	var blink_interval := 0.1
+
+	while elapsed < duration:
+		if anim:
+			anim.visible = not anim.visible
+		await get_tree().create_timer(blink_interval).timeout
+		elapsed += blink_interval
+		if not is_inside_tree():
+			return
+
+	if anim:
+		anim.visible = true
+	is_invulnerable = false

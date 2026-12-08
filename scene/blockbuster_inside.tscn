@@ -177,3 +177,4 @@ shape = SubResource("RectangleShape2D_wxkx7")
 
 [node name="ChangeScene" parent="." unique_id=1635667681 instance=ExtResource("13_3r5wm")]
 position = Vector2(-128, -36)
+next_scene = "F:/blockbuster/first_movie/The_Shining.tscn"
