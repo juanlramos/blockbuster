@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv2suya2p7scs"]
 
-[ext_resource type="Script" uid="uid://dp3rxl68ojq4n" path="res://scripts/stalker_enemy.gd" id="1_5qq1s"]
+[ext_resource type="Script" uid="uid://dp3rxl68ojq4n" path="res://scripts/enemy.gd" id="1_5qq1s"]
 [ext_resource type="Texture2D" uid="uid://bktwpa3pusc4l" path="res://sprites/enemies/Jack/JackJump/JackJump1.png" id="1_ljlql"]
 [ext_resource type="Texture2D" uid="uid://dsrar0nuuv3rq" path="res://sprites/enemies/Jack/JackJump/JackJump2.png" id="2_5qq1s"]
 [ext_resource type="Texture2D" uid="uid://ctrnx5sd18727" path="res://sprites/enemies/Jack/jackAttack/JackAttack1.png" id="2_siiif"]
@@ -20,7 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://din8g2q8qd574" path="res://sprites/enemies/Jack/JackRun/jack6.png" id="9_w73up"]
 [ext_resource type="Texture2D" uid="uid://b08s035ayi81o" path="res://sprites/enemies/Jack/JackRun/jack7.png" id="10_7ghkv"]
 [ext_resource type="Texture2D" uid="uid://sg0m05ui2e2l" path="res://sprites/enemies/Jack/JackRun/jack8.png" id="11_vi251"]
-[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://scripts/attack.gd" id="19_w73up"]
+[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://scripts/hit_box.gd" id="19_w73up"]
+[ext_resource type="PackedScene" uid="uid://4kmrkxn1h848" path="res://component/hurt_box.tscn" id="22_30hrk"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4yq4"]
 animations = [{
@@ -105,7 +106,7 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6fb3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
-size = Vector2(32, 19)
+size = Vector2(30, 6)
 
 [sub_resource type="SystemFont" id="SystemFont_j4yq4"]
 subpixel_positioning = 0
@@ -114,13 +115,20 @@ subpixel_positioning = 0
 font = SubResource("SystemFont_j4yq4")
 font_size = 3
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j4yq4"]
+size = Vector2(20, 8)
+
 [node name="StalkerEnemy" type="CharacterBody2D" unique_id=98249305]
 script = ExtResource("1_5qq1s")
+health = 2
+turn_only_at_edges_or_walls = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646762146]
 sprite_frames = SubResource("SpriteFrames_j4yq4")
 animation = &"attack"
 autoplay = "idle"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782533483]
 shape = SubResource("CapsuleShape2D_g6fb3")
@@ -132,7 +140,7 @@ script = ExtResource("19_w73up")
 enemy = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=845038332]
-position = Vector2(0, 0.5)
+position = Vector2(0, 7)
 shape = SubResource("RectangleShape2D_g6fb3")
 
 [node name="Fala" type="Label" parent="." unique_id=32322242]
@@ -141,6 +149,7 @@ offset_left = -24.0
 offset_top = -25.0
 offset_right = 24.0
 offset_bottom = -18.0
+text = "HAHAHHAHA"
 label_settings = SubResource("LabelSettings_siiif")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -149,3 +158,10 @@ autowrap_mode = 2
 [node name="WallRayCast" type="RayCast2D" parent="." unique_id=1336551621]
 position = Vector2(0, 14)
 target_position = Vector2(15, 0)
+
+[node name="HurtBox" parent="." unique_id=917451524 node_paths=PackedStringArray("enemy") instance=ExtResource("22_30hrk")]
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=963149527]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_j4yq4")

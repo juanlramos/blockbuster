@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://c1uu5xb0ye7mm"]
+
+[ext_resource type="Script" uid="uid://dp3rxl68ojq4n" path="res://scripts/enemy.gd" id="1_kmdhp"]
+[ext_resource type="Texture2D" uid="uid://ctrnx5sd18727" path="res://sprites/enemies/Jack/jackAttack/JackAttack1.png" id="2_edafq"]
+[ext_resource type="Texture2D" uid="uid://du5h4ef7y4pij" path="res://sprites/enemies/Jack/jackAttack/JackAttack2.png" id="3_lfb0l"]
+[ext_resource type="Texture2D" uid="uid://bnlxwloliydyv" path="res://sprites/enemies/Jack/jackAttack/JackAttack3.png" id="4_u0ile"]
+[ext_resource type="Texture2D" uid="uid://ccevrkjomkv33" path="res://sprites/enemies/Jack/jackAttack/JackAttack4.png" id="5_yoglg"]
+[ext_resource type="Texture2D" uid="uid://coi0lu541t7as" path="res://sprites/enemies/Jack/jackAttack/JackAttack5.png" id="6_r6g0i"]
+[ext_resource type="Texture2D" uid="uid://dww0xml5l5ohi" path="res://sprites/enemies/Jack/jackIdle/JackIdle1.png" id="7_5q51w"]
+[ext_resource type="Texture2D" uid="uid://budrlxsgu6cg5" path="res://sprites/enemies/Jack/jackIdle/JackIdle2.png" id="8_kb3f3"]
+[ext_resource type="Texture2D" uid="uid://b6b78aclhxm1l" path="res://sprites/enemies/Jack/jackIdle/JackIdle3.png" id="9_jim6f"]
+[ext_resource type="Texture2D" uid="uid://bktwpa3pusc4l" path="res://sprites/enemies/Jack/JackJump/JackJump1.png" id="10_gneoy"]
+[ext_resource type="Texture2D" uid="uid://dsrar0nuuv3rq" path="res://sprites/enemies/Jack/JackJump/JackJump2.png" id="11_d76no"]
+[ext_resource type="Texture2D" uid="uid://dcxinh6nknxjf" path="res://sprites/enemies/Jack/JackJump/JackJump3.png" id="12_t6vp0"]
+[ext_resource type="Texture2D" uid="uid://b7ky6n8nppix0" path="res://sprites/enemies/Jack/JackRun/jack1.png" id="13_6ad4h"]
+[ext_resource type="Texture2D" uid="uid://lpegap78t0wy" path="res://sprites/enemies/Jack/JackRun/jack2.png" id="14_veah8"]
+[ext_resource type="Texture2D" uid="uid://csnx0yi1rc6t" path="res://sprites/enemies/Jack/JackRun/jack3.png" id="15_emmhy"]
+[ext_resource type="Texture2D" uid="uid://cxybl7x3yvcrh" path="res://sprites/enemies/Jack/JackRun/jack4.png" id="16_hy8ox"]
+[ext_resource type="Texture2D" uid="uid://cwj66w3ttsdm" path="res://sprites/enemies/Jack/JackRun/jack5.png" id="17_hvg8u"]
+[ext_resource type="Texture2D" uid="uid://din8g2q8qd574" path="res://sprites/enemies/Jack/JackRun/jack6.png" id="18_l0tcj"]
+[ext_resource type="Texture2D" uid="uid://b08s035ayi81o" path="res://sprites/enemies/Jack/JackRun/jack7.png" id="19_4bhvs"]
+[ext_resource type="Texture2D" uid="uid://sg0m05ui2e2l" path="res://sprites/enemies/Jack/JackRun/jack8.png" id="20_ky0x2"]
+[ext_resource type="Script" uid="uid://dgb5dupcltey3" path="res://scripts/hit_box.gd" id="21_ogoyg"]
+[ext_resource type="PackedScene" uid="uid://4kmrkxn1h848" path="res://component/hurt_box.tscn" id="22_ed6pu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j4yq4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_edafq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lfb0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u0ile")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yoglg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_r6g0i")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_5q51w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kb3f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jim6f")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_gneoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_d76no")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_t6vp0")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_6ad4h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_veah8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_emmhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_hy8ox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_hvg8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_l0tcj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_4bhvs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ky0x2")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6fb3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
+size = Vector2(32, 6)
+
+[sub_resource type="SystemFont" id="SystemFont_j4yq4"]
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_siiif"]
+font = SubResource("SystemFont_j4yq4")
+font_size = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j4yq4"]
+size = Vector2(20, 8)
+
+[node name="PatrolEnemy" type="CharacterBody2D" unique_id=98249305]
+script = ExtResource("1_kmdhp")
+is_chasing = false
+forever_chase = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646762146]
+sprite_frames = SubResource("SpriteFrames_j4yq4")
+animation = &"attack"
+autoplay = "idle"
+frame = 4
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782533483]
+shape = SubResource("CapsuleShape2D_g6fb3")
+
+[node name="Timer" type="Timer" parent="." unique_id=473722632]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1743763995 node_paths=PackedStringArray("enemy")]
+script = ExtResource("21_ogoyg")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=845038332]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_g6fb3")
+
+[node name="Fala" type="Label" parent="." unique_id=32322242]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -24.0
+offset_top = -25.0
+offset_right = 24.0
+offset_bottom = -18.0
+label_settings = SubResource("LabelSettings_siiif")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="WallRayCast" type="RayCast2D" parent="." unique_id=1336551621]
+position = Vector2(0, 14)
+target_position = Vector2(15, 0)
+
+[node name="HurtBox" parent="." unique_id=917451524 node_paths=PackedStringArray("enemy") instance=ExtResource("22_ed6pu")]
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=963149527]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_j4yq4")
+
+[node name="FloorRayCast" type="RayCast2D" parent="." unique_id=1341652796]
+position = Vector2(7, 15)
+target_position = Vector2(7, 3)

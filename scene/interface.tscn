@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bpl0mwqt8xel1"]
 
 [ext_resource type="Script" uid="uid://bgvjb2t7aj574" path="res://scripts/interface.gd" id="1_7q87o"]
-[ext_resource type="PackedScene" uid="uid://oy6yt127rey5" path="res://scene/cd_interface.tscn" id="1_i8sso"]
-[ext_resource type="PackedScene" uid="uid://die17xtg4ike5" path="res://scene/popcorn_interface.tscn" id="2_bf661"]
+[ext_resource type="PackedScene" uid="uid://oy6yt127rey5" path="res://component/cd_interface.tscn" id="1_i8sso"]
+[ext_resource type="PackedScene" uid="uid://die17xtg4ike5" path="res://component/popcorn_interface.tscn" id="2_bf661"]
 
 [node name="Interface" type="Control" unique_id=1014271311]
 layout_mode = 3

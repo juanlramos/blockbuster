@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://ebxe35sly7d" path="res://sprites/player/Run/playerRun7.png" id="14_fruft"]
 [ext_resource type="Texture2D" uid="uid://cpucy5myw2bok" path="res://sprites/player/Run/playerRun8.png" id="15_slxql"]
 [ext_resource type="Texture2D" uid="uid://xifoddml65t8" path="res://sprites/player/dust.png" id="16_oprnr"]
+[ext_resource type="Script" uid="uid://m32vmnqmn15o" path="res://entities/hit_box_player.gd" id="17_8rie4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0i614"]
 radius = 7.5
@@ -119,6 +120,9 @@ color = Color(0.9384497, 0.9384497, 0.9384497, 1)
 alpha_curve = SubResource("CurveTexture_4e32s")
 turbulence_enabled = true
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6fb3"]
+size = Vector2(14, 5)
+
 [node name="Player" type="CharacterBody2D" unique_id=1291051950 node_paths=PackedStringArray("player_sprite", "player_collider", "left_raycast", "middle_raycast", "right_raycast") groups=["player"]]
 script = ExtResource("1_merdl")
 player_sprite = NodePath("AnimatedSprite2D")
@@ -135,6 +139,7 @@ shape = SubResource("CapsuleShape2D_0i614")
 sprite_frames = SubResource("SpriteFrames_e778l")
 animation = &"jump"
 autoplay = "idle"
+frame_progress = 0.9538385
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1470394629]
 
@@ -168,3 +173,10 @@ texture = ExtResource("16_oprnr")
 lifetime = 0.2
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_g6fb3")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1674250945]
+script = ExtResource("17_8rie4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=295261689]
+position = Vector2(0, 12.5)
+shape = SubResource("RectangleShape2D_g6fb3")
