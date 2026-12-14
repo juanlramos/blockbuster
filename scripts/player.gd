@@ -90,6 +90,8 @@ var collider_pos_lock_y
 var damage_hop_velocity: float = 0.0
 @export var invulnerability_time: float = 1.0
 var is_invulnerable: bool = false
+var is_attacking: bool = false
+var _attack_state_id: int = 0
 
 #anim tem praticamente a mesma função anterior
 var anim
@@ -402,7 +404,7 @@ func lose_health():
 	elif health == 0:
 		change_talk("Morreu")
 	else:
-		damage_hop_velocity = -jump_magnitude * 0.6
+		damage_hop_velocity = -jump_magnitude * 0.3
 		if is_on_floor():
 			position.y -= 1.0
 
@@ -416,6 +418,28 @@ func health_collected():
 func cd_collected():
 	cd += 1
 	emit_signal("cd_changed", cd)
+
+func start_attack() -> void:
+	_attack_state_id += 1
+	is_attacking = true
+
+func end_attack(grace_delay: float = 0.08) -> void:
+	_attack_state_id += 1
+	var current_id := _attack_state_id
+	if grace_delay > 0.0:
+		await get_tree().create_timer(grace_delay).timeout
+		if not is_inside_tree() or current_id != _attack_state_id:
+			return
+	is_attacking = false
+
+func apply_stomp_bounce(bounce_speed: float = -320.0, grace_time: float = 0.15) -> void:
+	damage_hop_velocity = bounce_speed
+	jump_count = max(jump_count, 1)
+	start_attack()
+	if grace_time > 0.0:
+		end_attack(grace_time)
+	else:
+		end_attack(0.0)
 
 func _start_invulnerability(duration: float) -> void:
 	is_invulnerable = true
