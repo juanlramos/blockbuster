@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://vkd4kw1vu6sn" path="res://scripts/camera_inside.gd" id="11_camera"]
 [ext_resource type="PackedScene" uid="uid://bpl0mwqt8xel1" path="res://scene/interface.tscn" id="12_interface"]
 [ext_resource type="PackedScene" uid="uid://cyvsowx8tfi42" path="res://component/change_scene.tscn" id="13_3r5wm"]
+[ext_resource type="Texture2D" uid="uid://cxhi46y23bd2r" path="res://first_movie/title.png" id="14_title"]
+[ext_resource type="AudioStream" uid="uid://dbeqi5263mrtt" path="res://first_movie/the shinning song.mp3" id="15_movie_music"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qptcs"]
 texture = ExtResource("10_flufw")
@@ -177,4 +179,6 @@ shape = SubResource("RectangleShape2D_wxkx7")
 
 [node name="ChangeScene" parent="." unique_id=1635667681 instance=ExtResource("13_3r5wm")]
 position = Vector2(-128, -36)
-next_scene = "F:/blockbuster/first_movie/The_Shining.tscn"
+next_scene = "res://first_movie/The_Shining.tscn"
+title_image = ExtResource("14_title")
+transition_music = ExtResource("15_movie_music")
