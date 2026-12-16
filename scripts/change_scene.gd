@@ -3,7 +3,7 @@ extends Area2D
 @export var next_scene : String = ""
 @export var title_image: Texture2D
 @export var transition_music: AudioStream
-@export_range(0.0, 30.0, 0.1) var title_duration: float = 5.0
+@export_range(0.0, 30.0, 0.1) var title_duration: float = 7.0
 
 var player_in_range: bool = false
 var player_inside: Player
@@ -37,7 +37,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if transition_music:
 			Global.play_persistent_music(transition_music)
 		var fade_overlay := _show_title_card()
-		var fade_duration := 1.5
+		var fade_duration := 2
 		var fade_in := create_tween()
 		fade_in.tween_property(fade_overlay, "color:a", 0.0, fade_duration)
 		await fade_in.finished
