@@ -1,6 +1,9 @@
 extends Control
 
+@onready var restart_btn = $VBoxContainer/RestartBtn
 
+func _ready():
+	restart_btn.grab_focus()
 
 func _on_restart_btn_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/blockbuster_outside.tscn")

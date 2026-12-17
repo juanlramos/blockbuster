@@ -6,7 +6,7 @@ func _ready():
 	visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ESC"):
 		visible = true
 		get_tree().paused = true
 		resume_btn.grab_focus()
