@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Enemy
 
-@export var speed: float = 120.0
+@export var speed: float = 145.0
 @export var patrol_speed: float = 80.0
 @export var health: int = 1
 @export var health_max: int = 3
