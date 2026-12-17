@@ -405,7 +405,8 @@ func lose_health():
 	if health == 0 and tutorial:
 		change_talk("Não da pra morrer no tutorial né")
 	elif health == 0:
-		change_talk("Morreu")
+		Global.stop_persistent_music()
+		get_tree().call_deferred("change_scene_to_file", "res://scene/game_over.tscn")
 	else:
 		damage_hop_velocity = -jump_magnitude * 0.3
 		if is_on_floor():
@@ -413,7 +414,7 @@ func lose_health():
 
 	if health > 0:
 		_start_invulnerability(invulnerability_time)
-		
+
 func health_collected():
 	health += 1
 	emit_signal("health_changed", health)

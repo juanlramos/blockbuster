@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://7mhq030wchxk" path="res://sprites/map/City_background.png" id="2_t18hh"]
 [ext_resource type="Texture2D" uid="uid://cyiqi7jcbjcqg" path="res://sprites/map/City_mid.png" id="3_0ctqs"]
 [ext_resource type="Texture2D" uid="uid://3vdg1c2iduxm" path="res://sprites/map/locadora.png" id="4_rbyiy"]
+[ext_resource type="PackedScene" uid="uid://djdxm8tvhkq33" path="res://scene/transition_logo.tscn" id="8_t18hh"]
 [ext_resource type="Theme" uid="uid://key04vlavuoa" path="res://Templates/new_theme.tres" id="9_rbyiy"]
 [ext_resource type="PackedScene" uid="uid://q2pyqjt56po6" path="res://entities/player_title.tscn" id="10_rbyiy"]
 
@@ -133,6 +134,8 @@ shape = SubResource("RectangleShape2D_rbyiy")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=406436052]
 position = Vector2(492, 116)
 shape = SubResource("RectangleShape2D_rbyiy")
+
+[node name="Transition" parent="." unique_id=476105627 instance=ExtResource("8_t18hh")]
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/CreditoButton" to="." method="_on_credito_button_pressed"]

@@ -29,6 +29,16 @@ func _hit_player(player_node: Player) -> void:
 		enemy.attack()
 		player_node.lose_health()
 
+	if not is_inside_tree():
+		return
+
 	_on_cooldown = true
-	await get_tree().create_timer(hit_cooldown).timeout
-	_on_cooldown = false
+	var tree := get_tree()
+	if tree == null:
+		_on_cooldown = false
+		return
+
+	await tree.create_timer(hit_cooldown).timeout
+
+	if is_instance_valid(self) and is_inside_tree():
+		_on_cooldown = false

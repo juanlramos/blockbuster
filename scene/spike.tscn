@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ycunlaxtsdeh"]
+
+[ext_resource type="Script" uid="uid://c48rp5bebvvy0" path="res://spike.gd" id="1_xanym"]
+[ext_resource type="Texture2D" uid="uid://b15axo7g03c2x" path="res://sprites/map/spike.png" id="2_vi0yg"]
+
+[node name="spike" type="Area2D" unique_id=1220474454 node_paths=PackedStringArray("collision")]
+script = ExtResource("1_xanym")
+collision = NodePath("StaticBody2D/CollisionPolygon2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=133730247]
+texture = ExtResource("2_vi0yg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1948451332]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=173450269]
+polygon = PackedVector2Array(-7, 8, 0, -4, 2, -2, 7, 8)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="." unique_id=128324717]
+polygon = PackedVector2Array(-8, 8, 0, -6, 3, -3, 8, 8)

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bvsqqg7iaerod"]
+
+[ext_resource type="Script" uid="uid://cnj33h4jlvw4g" path="res://scripts/game_won.gd" id="1_nrmk0"]
+[ext_resource type="Texture2D" uid="uid://4ldrsn2luukj" path="res://sprites/end_won1.png" id="2_nrmk0"]
+[ext_resource type="Texture2D" uid="uid://78vj67st0ais" path="res://sprites/end_won2.png" id="3_4ggjd"]
+[ext_resource type="Texture2D" uid="uid://bgvu5k3qqr77q" path="res://sprites/end_won3.png" id="4_ws74c"]
+[ext_resource type="Texture2D" uid="uid://cvuastdnl5yeb" path="res://sprites/end_won4.png" id="5_8imae"]
+
+[sub_resource type="Gradient" id="Gradient_gh7ws"]
+offsets = PackedFloat32Array(0, 0.6603774, 0.8962264, 1)
+colors = PackedColorArray(0, 0, 0, 0.8745098, 0.07058824, 0.22352941, 0.25882354, 0.70980394, 0.17768352, 0.32869267, 0.36463583, 0.90588236, 0.1764706, 0.32941177, 0.3647059, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mxr41"]
+gradient = SubResource("Gradient_gh7ws")
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0.03529412, 0)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_4nbcf"]
+frames = 4
+frame_0/texture = ExtResource("2_nrmk0")
+frame_1/texture = ExtResource("3_4ggjd")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_ws74c")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_8imae")
+frame_3/duration = 1.0
+
+[node name="GameWon" type="Control" unique_id=296280299]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nrmk0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=494781953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundFade" type="TextureRect" parent="." unique_id=1284399762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_mxr41")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=659282330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_4nbcf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=636409990]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -86.0
+offset_right = 46.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1679091813]
+visible = false
+layout_mode = 2
+
+[node name="RestartBtn" type="Button" parent="VBoxContainer" unique_id=924174403]
+layout_mode = 2
+text = "One more movie"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1739154623]
+visible = false
+layout_mode = 2
+
+[node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=1288481623]
+layout_mode = 2
+text = "Quit Game"
+
+[connection signal="pressed" from="VBoxContainer/RestartBtn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_pressed"]

@@ -15,4 +15,4 @@ func _on_body_entered(body: Node2D) -> void:
 	var transition := get_tree().current_scene.get_node("Transition/AnimationPlayer") as AnimationPlayer
 	transition.play("fade_in")
 	await transition.animation_finished
-	get_tree().change_scene_to_file("res://scene/title_screen.tscn")
+	get_tree().change_scene_to_file("res://scene/game_won.tscn")
