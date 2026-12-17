@@ -200,19 +200,14 @@ func _physics_process(delta):
 		dset = true
 
 		
-	var web_build := OS.has_feature("web")
-	var joystick_left_action := "joystick_dpad_left_web" if web_build else "joystick_dpad_left_windows"
-	var joystick_right_action := "joystick_dpad_right_web" if web_build else "joystick_dpad_right_windows"
-	left_hold = Input.is_action_pressed("ui_left") or Input.is_action_pressed(joystick_left_action)
-	right_hold = Input.is_action_pressed("ui_right") or Input.is_action_pressed(joystick_right_action)
-	left_tap = Input.is_action_just_pressed("ui_left") or Input.is_action_just_pressed(joystick_left_action)
-	right_tap = Input.is_action_just_pressed("ui_right") or Input.is_action_just_pressed(joystick_right_action)
-	left_release = Input.is_action_just_released("ui_left") or Input.is_action_just_released(joystick_left_action)
-	right_release = Input.is_action_just_released("ui_right") or Input.is_action_just_released(joystick_right_action)
-	var joystick_jump_action := "pulo_joystick_web" if web_build else "pulo_joystick_windows"
-	jump_tap = Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed(joystick_jump_action)
-	jump_release = Input.is_action_just_released("ui_accept") or Input.is_action_just_released(joystick_jump_action)
-	
+	left_hold = Input.is_action_pressed("move_left")
+	right_hold = Input.is_action_pressed("move_right")
+	left_tap = Input.is_action_just_pressed("move_left")
+	right_tap = Input.is_action_just_pressed("move_right")
+	left_release = Input.is_action_just_released("move_left")
+	right_release = Input.is_action_just_released("move_right")
+	jump_tap = Input.is_action_just_pressed("jump")
+	jump_release = Input.is_action_just_released("jump")
 	#movimento direita e esquerda
 	if right_hold and left_hold and movement_input_monitoring:
 		if !instant_stop:
