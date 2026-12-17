@@ -80,7 +80,7 @@ size = Vector2(632, 34)
 size = Vector2(46, 160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wxkx7"]
-size = Vector2(46, 192)
+size = Vector2(53, 192)
 
 [node name="BlockbusterInside" type="Node2D" unique_id=809494616]
 
@@ -174,7 +174,7 @@ position = Vector2(-295, -80)
 shape = SubResource("RectangleShape2D_qptcs")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=670616930]
-position = Vector2(291, -64)
+position = Vector2(287.5, -64)
 shape = SubResource("RectangleShape2D_wxkx7")
 
 [node name="ChangeScene" parent="." unique_id=1635667681 instance=ExtResource("13_3r5wm")]
