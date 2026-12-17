@@ -158,8 +158,6 @@ func move(delta: float) -> void:
 			var dx: float = player.global_position.x - global_position.x
 			var dy: float = player.global_position.y - global_position.y
 
-			# Zona morta: se já está alinhado, para. Se o player está bem
-			# acima, a zona é maior, pra ele não ficar tentando alcançá-lo.
 			var dead_zone: float = 6.0
 			if dy < -24.0:
 				dead_zone = 14.0

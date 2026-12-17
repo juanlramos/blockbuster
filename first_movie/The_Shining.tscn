@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cv2suya2p7scs" path="res://entities/stalker_enemy.tscn" id="5_q1pwk"]
 [ext_resource type="PackedScene" uid="uid://cjwgtkgus3pbc" path="res://component/popcorn_item.tscn" id="6_3ka2e"]
 [ext_resource type="PackedScene" uid="uid://c1uu5xb0ye7mm" path="res://entities/patrol_enemy.tscn" id="7_3ka2e"]
+[ext_resource type="PackedScene" uid="uid://sdhh0fbibcwk" path="res://scene/menu.tscn" id="9_6k3j1"]
 
 [sub_resource type="Gradient" id="Gradient_ux4dc"]
 offsets = PackedFloat32Array(0.054054055, 0.44339624, 0.7264151, 1)
@@ -110,3 +111,5 @@ position = Vector2(2202, -81)
 
 [node name="PatrolEnemy2" parent="." unique_id=933738989 instance=ExtResource("7_3ka2e")]
 position = Vector2(2201, -77)
+
+[node name="Menu" parent="." unique_id=656263394 instance=ExtResource("9_6k3j1")]

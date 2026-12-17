@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://sdhh0fbibcwk"]
+
+[ext_resource type="Script" uid="uid://swb0ha6rxiss" path="res://scripts/menu.gd" id="1_8hxod"]
+[ext_resource type="Theme" uid="uid://key04vlavuoa" path="res://Templates/new_theme.tres" id="1_e5g8k"]
+
+[sub_resource type="Gradient" id="Gradient_8hxod"]
+offsets = PackedFloat32Array(0.054054055, 0.44339624, 0.9150943, 1)
+colors = PackedColorArray(0, 0, 0, 0.7058824, 0.07058824, 0.22352941, 0.25882354, 0.2509804, 0.023529412, 0.07058824, 0.08235294, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8hxod"]
+gradient = SubResource("Gradient_8hxod")
+fill_from = Vector2(0.9941176, 0.22352941)
+fill_to = Vector2(1, 0.7705882)
+
+[sub_resource type="InputEventAction" id="InputEventAction_j4yq4"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_g6fb3"]
+events = [SubResource("InputEventAction_j4yq4")]
+
+[node name="Menu" type="CanvasLayer" unique_id=462291204]
+process_mode = 3
+visible = false
+script = ExtResource("1_8hxod")
+
+[node name="BackgroundFade" type="TextureRect" parent="." unique_id=2101279926]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_8hxod")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1968442631]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -161.0
+offset_right = 44.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2093882785]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1967577024]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1485939471]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1380182178]
+layout_mode = 2
+theme = ExtResource("1_e5g8k")
+shortcut = SubResource("Shortcut_g6fb3")
+text = "Resume"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=802517715]
+layout_mode = 2
+theme = ExtResource("1_e5g8k")
+text = "Quit Game
+
+
+"
+
+[node name="MainPicture" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1007542942]
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ResumeButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cyvsowx8tfi42" path="res://component/change_scene.tscn" id="13_3r5wm"]
 [ext_resource type="Texture2D" uid="uid://cxhi46y23bd2r" path="res://first_movie/title.png" id="14_title"]
 [ext_resource type="AudioStream" uid="uid://dbeqi5263mrtt" path="res://first_movie/the shinning song.mp3" id="15_movie_music"]
+[ext_resource type="PackedScene" uid="uid://sdhh0fbibcwk" path="res://scene/menu.tscn" id="16_egknx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qptcs"]
 texture = ExtResource("10_flufw")
@@ -182,3 +183,5 @@ position = Vector2(-128, -36)
 next_scene = "res://first_movie/The_Shining.tscn"
 title_image = ExtResource("14_title")
 transition_music = ExtResource("15_movie_music")
+
+[node name="Menu" parent="." unique_id=462291204 instance=ExtResource("16_egknx")]
