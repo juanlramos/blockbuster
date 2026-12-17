@@ -14,6 +14,10 @@ func play_persistent_music(music: AudioStream) -> void:
 	_persistent_music_player.stream = music
 	_persistent_music_player.play()
 
+func stop_persistent_music() -> void:
+	if _persistent_music_player:
+		_persistent_music_player.stop()
+
 func _on_persistent_music_finished() -> void:
 	if _persistent_music_player and _persistent_music_player.stream:
 		_persistent_music_player.play()

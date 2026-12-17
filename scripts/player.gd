@@ -361,29 +361,32 @@ func _pause_gravity(time):
 func _place_holder():
 	print("")
 
-func handle_fall() -> void:
+func handle_fall(checkpoint: Node2D = null) -> void:
 	visible = false
 	can_control = false
 	
 	lose_health()
-	reset_player()
+	reset_player(checkpoint)
 	
 	
 #falta adicionar para selecionar apenas os checkpoints que ele já passou e não por distancia.
-func reset_player() -> void:
-	var checkpoints = get_tree().get_nodes_in_group("checkpoints")
-	
-	if checkpoints.size() > 0:
-		var closest_checkpoint = checkpoints[0]
-		var min_distance = global_position.distance_to(closest_checkpoint.global_position)
-		
-		for cp in checkpoints:
-			var distance = global_position.distance_to(cp.global_position)
-			if distance < min_distance:
-				min_distance = distance
-				closest_checkpoint = cp
-		
-		global_position = closest_checkpoint.global_position
+func reset_player(checkpoint: Node2D = null) -> void:
+	if is_instance_valid(checkpoint):
+		global_position = checkpoint.global_position
+	else:
+		var checkpoints = get_tree().get_nodes_in_group("checkpoints")
+
+		if checkpoints.size() > 0:
+			var closest_checkpoint = checkpoints[0]
+			var min_distance = global_position.distance_to(closest_checkpoint.global_position)
+
+			for cp in checkpoints:
+				var distance = global_position.distance_to(cp.global_position)
+				if distance < min_distance:
+					min_distance = distance
+					closest_checkpoint = cp
+
+			global_position = closest_checkpoint.global_position
 	
 	velocity = Vector2.ZERO
 	visible = true
