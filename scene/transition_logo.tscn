@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://djdxm8tvhkq33"]
 
 [ext_resource type="Script" uid="uid://43nx2e220xiv" path="res://scripts/transition_logo.gd" id="1_3rf21"]
-[ext_resource type="Texture2D" uid="uid://37xnehk82d1q" path="res://sprites/UTFPR.jpg" id="1_uyrhn"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uyrhn"]
-load_path = "res://.godot/imported/UTFPR.jpg-052d609af79f1c294731896d17565cff.ctex"
+[ext_resource type="Texture2D" uid="uid://m73o84glisen" path="res://sprites/Logo-UTFPR.png" id="2_t8lrm"]
 
 [sub_resource type="Animation" id="Animation_rwl6v"]
 length = 1.9666667
@@ -27,10 +24,10 @@ tracks/1/path = NodePath("TextureRect:texture")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.03333333, 1.8666667),
+"times": PackedFloat32Array(0, 1.8666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ExtResource("1_uyrhn"), SubResource("CompressedTexture2D_uyrhn")]
+"values": [ExtResource("2_t8lrm"), ExtResource("2_t8lrm")]
 }
 
 [sub_resource type="Animation" id="Animation_hpshh"]
@@ -73,6 +70,13 @@ _data = {
 [node name="Transition" type="CanvasLayer" unique_id=476105627]
 script = ExtResource("1_3rf21")
 
+[node name="BgFade2" type="ColorRect" parent="." unique_id=279660384]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=543238814]
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,7 +85,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = SubResource("CompressedTexture2D_uyrhn")
+texture = ExtResource("2_t8lrm")
 expand_mode = 1
 
 [node name="BgFade" type="ColorRect" parent="." unique_id=1492751463]
