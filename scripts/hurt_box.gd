@@ -27,7 +27,7 @@ func _hit_player(player_node: Player) -> void:
 		enemy.take_damage(damage, player_node.global_position)
 	else:
 		enemy.attack()
-		player_node.lose_health()
+		player_node.hurt_by_enemy()
 
 	if not is_inside_tree():
 		return

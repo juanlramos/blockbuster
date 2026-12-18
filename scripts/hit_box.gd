@@ -31,8 +31,7 @@ func _hit_player(player_node: Player) -> void:
 	else:
 		if enemy.has_method("attack"):
 			enemy.attack()
-		if player_node.has_method("lose_health"):
-			player_node.lose_health()
+		player_node.hurt_by_enemy()
 
 	_on_cooldown = true
 	await get_tree().create_timer(hit_cooldown).timeout
