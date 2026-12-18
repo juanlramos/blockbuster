@@ -34,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 		if is_above:
 			_on_cooldown = true
+			_player.play_enemy_stomp_sound()
 
 			if enemy_node.has_method("take_damage"):
 				enemy_node.take_damage(damage, _player.global_position)

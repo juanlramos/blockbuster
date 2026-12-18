@@ -102,17 +102,23 @@ layout_mode = 2
 
 [node name="StartButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1146680678]
 layout_mode = 2
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../CreditoButton")
 theme = ExtResource("9_rbyiy")
 text = "Start"
 
 [node name="CreditoButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=848904888]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
 theme = ExtResource("9_rbyiy")
 text = "Credits"
 
 [node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=386276774]
 layout_mode = 2
+focus_neighbor_top = NodePath("../CreditoButton")
+focus_neighbor_bottom = NodePath("../StartButton")
 theme = ExtResource("9_rbyiy")
 text = "Quit
 

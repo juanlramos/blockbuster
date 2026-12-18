@@ -1,6 +1,9 @@
 extends CharacterBody2D
 class_name Player
 
+const FALL_SOUND: AudioStream = preload("res://audio/sfx/fall.mp3")
+const HURT_SOUND: AudioStream = preload("res://audio/sfx/hurt.mp3")
+
 @export var player_sprite: AnimatedSprite2D
 @export var player_collider: CollisionShape2D
 
@@ -22,6 +25,8 @@ signal cd_changed(cd)
 #onready
 @onready var fala_label: Label = $Fala
 @onready var dust_particles: GPUParticles2D = $GPUParticles2D
+@onready var jump_sound: AudioStreamPlayer = get_node_or_null("JumpSound") as AudioStreamPlayer
+@onready var enemy_stomp_sound: AudioStreamPlayer = get_node_or_null("EnemyStompSound") as AudioStreamPlayer
 
 
 #pulo
@@ -332,6 +337,8 @@ func _jump():
 		velocity.y = -jump_magnitude
 		jump_count += -1
 		jump_pressed = false
+		if jump_sound:
+			jump_sound.play(5)
 	
 func _input_pause_reset(time):
 	await get_tree().create_timer(time).timeout
@@ -357,6 +364,7 @@ func _place_holder():
 	print("")
 
 func handle_fall(checkpoint: Node2D = null) -> void:
+	Global.play_sound_effect(FALL_SOUND)
 	visible = false
 	can_control = false
 	
@@ -410,11 +418,20 @@ func lose_health():
 	if health > 0:
 		_start_invulnerability(invulnerability_time)
 
+func hurt_by_enemy() -> void:
+	if is_invulnerable:
+		return
+
+	Global.play_sound_effect(HURT_SOUND)
+	lose_health()
+
 func health_collected():
+	Global.play_sound_effect(Global.COLLECT_SOUND)
 	health += 1
 	emit_signal("health_changed", health)
 
 func cd_collected():
+	Global.play_sound_effect(Global.COLLECT_SOUND)
 	cd += 1
 	emit_signal("cd_changed", cd)
 
@@ -439,6 +456,10 @@ func apply_stomp_bounce(bounce_speed: float = -320.0, grace_time: float = 0.15) 
 		end_attack(grace_time)
 	else:
 		end_attack(0.0)
+
+func play_enemy_stomp_sound() -> void:
+	if enemy_stomp_sound:
+		enemy_stomp_sound.play()
 
 func _start_invulnerability(duration: float) -> void:
 	is_invulnerable = true

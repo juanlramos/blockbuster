@@ -131,7 +131,7 @@ position = Vector2(667, -147)
 position = Vector2(1277, -13)
 
 [node name="Cd4" parent="Cds" unique_id=1918788457 instance=ExtResource("6_sx8nv")]
-position = Vector2(2009, -46)
+position = Vector2(2019, -46)
 
 [node name="Cd5" parent="Cds" unique_id=2044252574 instance=ExtResource("6_sx8nv")]
 position = Vector2(2533, 34)
@@ -274,9 +274,6 @@ position = Vector2(111, -58)
 
 [node name="spike" parent="Spikes" unique_id=1220474454 instance=ExtResource("17_ts7yo")]
 position = Vector2(584, -72)
-
-[node name="spike2" parent="Spikes" unique_id=723177229 instance=ExtResource("17_ts7yo")]
-position = Vector2(2040, -40)
 
 [node name="spike4" parent="Spikes" unique_id=2053638220 instance=ExtResource("17_ts7yo")]
 position = Vector2(1982, -40)
