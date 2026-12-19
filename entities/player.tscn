@@ -17,8 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://cpucy5myw2bok" path="res://sprites/player/Run/playerRun8.png" id="15_slxql"]
 [ext_resource type="Texture2D" uid="uid://xifoddml65t8" path="res://sprites/player/dust.png" id="16_oprnr"]
 [ext_resource type="Script" uid="uid://m32vmnqmn15o" path="res://scripts/hit_box_player.gd" id="17_8rie4"]
-[ext_resource type="AudioStream" path="res://audio/sfx/jump.mp3" id="18_jump_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/enemy_death.mp3" id="19_enemy_death_sound"]
+[ext_resource type="AudioStream" uid="uid://gjrtop3cnbiy" path="res://audio/sfx/jump.mp3" id="18_jump_sound"]
+[ext_resource type="AudioStream" uid="uid://bxd40isda3phf" path="res://audio/sfx/enemy_death.mp3" id="19_enemy_death_sound"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0i614"]
 radius = 7.5
@@ -183,8 +183,8 @@ script = ExtResource("17_8rie4")
 position = Vector2(0, 12.5)
 shape = SubResource("RectangleShape2D_g6fb3")
 
-[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=197102184]
 stream = ExtResource("18_jump_sound")
 
-[node name="EnemyStompSound" type="AudioStreamPlayer" parent="."]
+[node name="EnemyStompSound" type="AudioStreamPlayer" parent="." unique_id=1824708011]
 stream = ExtResource("19_enemy_death_sound")

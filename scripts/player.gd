@@ -11,6 +11,7 @@ const HURT_SOUND: AudioStream = preload("res://audio/sfx/hurt.mp3")
 #const JUMP_VELOCITY = -300.0
 
 @export var start_health := 3
+@export var refill_health_in_tutorial := false
 var health : int
 signal health_changed(health)
 
@@ -337,7 +338,7 @@ func _jump():
 		jump_count += -1
 		jump_pressed = false
 		if jump_sound:
-			jump_sound.play(5)
+			jump_sound.play()
 	
 func _input_pause_reset(time):
 	await get_tree().create_timer(time).timeout
@@ -402,11 +403,14 @@ func lose_health():
 		return
 
 	health -= 1
+	if tutorial and refill_health_in_tutorial and health <= 0:
+		change_talk("Não da pra morrer no tutorial né")
+		health = 3
 	emit_signal("health_changed", health)
 
-	if health == 0 and tutorial:
+	if health <= 0 and tutorial:
 		change_talk("Não da pra morrer no tutorial né")
-	elif health == 0:
+	elif health <= 0:
 		Global.stop_persistent_music()
 		get_tree().call_deferred("change_scene_to_file", "res://scene/game_over.tscn")
 	else:

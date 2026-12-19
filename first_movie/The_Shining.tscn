@@ -192,7 +192,7 @@ texture = ExtResource("10_saf14")
 [node name="ExitToMenu" type="Area2D" parent="Saida" unique_id=922694061]
 position = Vector2(0, 65)
 script = ExtResource("12_exit_to_menu")
-next_scene = "F:/blockbuster/scene/game_won.tscn"
+next_scene = "uid://d2qab8a0nag66"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Saida/ExitToMenu" unique_id=912043595]
 position = Vector2(-1, -51)

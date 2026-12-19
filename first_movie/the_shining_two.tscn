@@ -189,7 +189,7 @@ texture = ExtResource("9_mec83")
 [node name="ExitToMenu" type="Area2D" parent="Saida" unique_id=922694061]
 position = Vector2(0, 65)
 script = ExtResource("10_31p35")
-next_scene = "F:/blockbuster/first_movie/the_shining_three.tscn"
+next_scene = "uid://bv7yur7j4ymes"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Saida/ExitToMenu" unique_id=912043595]
 position = Vector2(0, -51)
