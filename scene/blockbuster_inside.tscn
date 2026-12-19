@@ -180,7 +180,7 @@ shape = SubResource("RectangleShape2D_wxkx7")
 
 [node name="ChangeScene" parent="." unique_id=1635667681 instance=ExtResource("13_3r5wm")]
 position = Vector2(-128, -36)
-next_scene = "res://first_movie/The_Shining.tscn"
+next_scene = "F:/blockbuster/first_movie/the_shining_one.tscn"
 title_image = ExtResource("14_title")
 transition_music = ExtResource("15_movie_music")
 

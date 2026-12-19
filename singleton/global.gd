@@ -1,5 +1,7 @@
 extends Node
 
+
+
 const BUTTON_SELECT_SOUND: AudioStream = preload("res://audio/sfx/menu select.mp3")
 const COLLECT_SOUND: AudioStream = preload("res://audio/sfx/popcorn.mp3")
 const FIRST_LEVEL_MUSIC: AudioStream = preload("res://audio/music/firstLevel_menu.mp3")
@@ -50,7 +52,7 @@ func _on_scene_changed() -> void:
 				music_needs_restart = true
 		if music_needs_restart:
 			play_persistent_music(FIRST_LEVEL_MUSIC)
-	elif scene_path != "res://first_movie/The_Shining.tscn":
+	elif not scene_path.begins_with("res://first_movie/"):
 		stop_persistent_music()
 
 func play_persistent_music(music: AudioStream) -> void:
@@ -83,3 +85,18 @@ func play_sound_effect(sound: AudioStream) -> void:
 func _on_persistent_music_finished() -> void:
 	if _persistent_music_player and _persistent_music_player.stream:
 		_persistent_music_player.play()
+
+#player global variables
+var player_health: int = 3
+var player_cds: int = 0
+var has_saved_state: bool = false
+
+func save_player_data(health: int, cds: int) -> void:
+	player_health = health
+	player_cds = cds
+	has_saved_state = true
+
+func reset_player_data(default_health: int = 3) -> void:
+	player_health = default_health
+	player_cds = 0
+	has_saved_state = false

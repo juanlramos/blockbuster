@@ -120,17 +120,16 @@ func _ready():
 	was_moving_r = true
 	anim = player_sprite
 	col = player_collider
-	
-	if get_tree().has_meta("player_health"):
-		health = int(get_tree().get_meta("player_health"))
-		get_tree().remove_meta("player_health")
+
+	if Global.has_saved_state:
+		health = Global.player_health
+		cd = Global.player_cds
 	else:
 		health = start_health
-		
+		cd = 0
+
 	emit_signal("health_changed", health)
-	
 	emit_signal("cd_changed", cd)
-	
 	_update_data()
 	
 func _update_data():
@@ -428,13 +427,15 @@ func hurt_by_enemy() -> void:
 func health_collected():
 	Global.play_sound_effect(Global.COLLECT_SOUND)
 	health += 1
+	Global.save_player_data(health, cd)
 	emit_signal("health_changed", health)
 
 func cd_collected():
 	Global.play_sound_effect(Global.COLLECT_SOUND)
 	cd += 1
+	Global.save_player_data(health, cd)
 	emit_signal("cd_changed", cd)
-
+	
 func start_attack() -> void:
 	_attack_state_id += 1
 	is_attacking = true

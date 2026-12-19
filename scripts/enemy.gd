@@ -78,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	_update_facing()
 	handle_animation()
 	move_and_slide()
+	_resolve_standing_on_player()
 
 	if not is_chasing and not dead and not taking_damage and _turn_cooldown_timer <= 0.0:
 		var hit_wall: bool = _is_real_wall()
@@ -162,10 +163,11 @@ func move(delta: float) -> void:
 			if dy < -24.0:
 				dead_zone = 14.0
 
-			if abs(dx) <= dead_zone:
+			var standing_on_player := _is_standing_on_player()
+			if abs(dx) <= dead_zone and not standing_on_player:
 				velocity.x = move_toward(velocity.x, 0.0, speed * 8.0 * delta)
 			else:
-				var horizontal_dir: float = sign(dx)
+				var horizontal_dir: float = sign(dx) if not standing_on_player else dir.x
 				velocity.x = horizontal_dir * speed
 				dir.x = horizontal_dir
 		else:
@@ -297,19 +299,12 @@ func _chase_jump() -> void:
 	if not is_instance_valid(player):
 		return
 
-	var dx: float = player.global_position.x - global_position.x
 	var dy: float = player.global_position.y - global_position.y
-	var max_height: float = (jump_velocity * jump_velocity) / (2.0 * gravity)
 
 	var wall_ahead: bool = wall_raycast != null \
 		and wall_raycast.is_colliding() \
 		and not (wall_raycast.get_collider() is Player)
 	var gap_ahead: bool = floor_raycast != null and not floor_raycast.is_colliding()
-
-	if dy < -16.0 and dy > -max_height and abs(dx) < 120.0 and abs(dx) > 12.0:
-		var needed: float = minf(-dy + 12.0, max_height)
-		velocity.y = -sqrt(2.0 * gravity * needed)
-		return
 
 	if wall_ahead:
 		velocity.y = jump_velocity
@@ -317,3 +312,26 @@ func _chase_jump() -> void:
 
 	if gap_ahead and dy < 16.0:
 		velocity.y = jump_velocity
+
+func _is_standing_on_player() -> bool:
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i)
+		if c.get_collider() is Player and c.get_normal().y < -0.5:
+			return true
+	return false
+
+func _resolve_standing_on_player() -> void:
+	if dead or taking_damage or not _is_standing_on_player():
+		return
+
+	var push_sign := 1.0
+	if is_instance_valid(player):
+		var diff_x := global_position.x - player.global_position.x
+		if absf(diff_x) > 0.5:
+			push_sign = sign(diff_x)
+		elif dir.x != 0.0:
+			push_sign = sign(dir.x)
+
+	dir.x = push_sign
+	velocity.x = push_sign * maxf(speed, knockback_force * 0.8)
+	position.x += push_sign * 3.0
