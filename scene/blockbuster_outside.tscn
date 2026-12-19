@@ -290,6 +290,7 @@ next_scene = "res://scene/blockbuster_inside.tscn"
 
 [node name="Player" parent="." unique_id=1291051950 instance=ExtResource("15_jqou8")]
 position = Vector2(2510, 17)
+tutorial = true
 refill_health_in_tutorial = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=124477061]
