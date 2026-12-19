@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://78vj67st0ais" path="res://sprites/end_won2.png" id="3_4ggjd"]
 [ext_resource type="Texture2D" uid="uid://bgvu5k3qqr77q" path="res://sprites/end_won3.png" id="4_ws74c"]
 [ext_resource type="Texture2D" uid="uid://cvuastdnl5yeb" path="res://sprites/end_won4.png" id="5_8imae"]
+[ext_resource type="PackedScene" uid="uid://oy6yt127rey5" path="res://component/cd_interface.tscn" id="6_4ggjd"]
 
 [sub_resource type="Gradient" id="Gradient_gh7ws"]
 offsets = PackedFloat32Array(0, 0.6603774, 0.8962264, 1)
@@ -89,6 +90,19 @@ layout_mode = 2
 [node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=1288481623]
 layout_mode = 2
 text = "Quit Game"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=452941382]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="CD" parent="VBoxContainer2" unique_id=1673384993 instance=ExtResource("6_4ggjd")]
+layout_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/RestartBtn" to="." method="_on_restart_btn_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_pressed"]

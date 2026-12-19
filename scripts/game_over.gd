@@ -7,6 +7,7 @@ func _ready():
 
 func _on_restart_btn_pressed() -> void:
 	Global.play_first_level_music()
+	Global.reset_player_data()
 	get_tree().change_scene_to_file("res://scene/blockbuster_inside.tscn")
 
 

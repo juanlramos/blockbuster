@@ -14,10 +14,16 @@ grow_vertical = 2
 script = ExtResource("1_7q87o")
 
 [node name="CD" parent="." unique_id=1673384993 instance=ExtResource("1_i8sso")]
-layout_mode = 0
-offset_left = 361.0
-offset_right = 406.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -45.0
+offset_right = 0.0
 offset_bottom = 21.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="PopCorn" parent="." unique_id=1026621426 instance=ExtResource("2_bf661")]
-layout_mode = 0
+layout_mode = 1
+metadata/_edit_use_anchors_ = true

@@ -12,6 +12,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		resume_btn.grab_focus()
 
 func _on_restart_button_pressed() -> void:
+	Global.reset_player_data()
 	get_tree().paused = false
 	visible = false
 	

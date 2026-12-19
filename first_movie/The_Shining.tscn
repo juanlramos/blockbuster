@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cturk31go8fq5" path="res://first_movie/tronco_maior.png" id="9_6k3j1"]
 [ext_resource type="Texture2D" uid="uid://dp3u74t2gjure" path="res://first_movie/saida.png" id="10_saf14"]
 [ext_resource type="PackedScene" uid="uid://bm6xn7r4m8lp2" path="res://component/enemy_jump.tscn" id="11_yhvi1"]
-[ext_resource type="Script" uid="uid://bcnjykxpm3x8q" path="res://scripts/exit_to_menu.gd" id="12_exit_to_menu"]
+[ext_resource type="Script" uid="uid://bcnjykxpm3x8q" path="res://scripts/change_level.gd" id="12_exit_to_menu"]
 [ext_resource type="Script" uid="uid://b8xysueu4wsjt" path="res://scripts/stalker_enemy_jump_only.gd" id="13_stalker_jump_only"]
 [ext_resource type="PackedScene" uid="uid://dskdysb8pw1uj" path="res://component/fall_zone.tscn" id="14_vcef2"]
 [ext_resource type="PackedScene" uid="uid://sdhh0fbibcwk" path="res://scene/menu.tscn" id="15_jvsf2"]
@@ -147,7 +147,8 @@ position = Vector2(656, -81)
 
 [node name="StalkerEnemy" parent="." unique_id=1382642907 instance=ExtResource("5_q1pwk")]
 position = Vector2(1279, -15)
-health = 5
+speed = 140.0
+health = 4
 health_max = 5
 jump_velocity = 0.0
 
@@ -191,6 +192,7 @@ texture = ExtResource("10_saf14")
 [node name="ExitToMenu" type="Area2D" parent="Saida" unique_id=922694061]
 position = Vector2(0, 65)
 script = ExtResource("12_exit_to_menu")
+next_scene = "uid://d2qab8a0nag66"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Saida/ExitToMenu" unique_id=912043595]
 position = Vector2(-1, -51)
@@ -199,6 +201,8 @@ shape = SubResource("RectangleShape2D_exit_to_menu")
 [node name="StalkerEnemy2" parent="." unique_id=508476827 instance=ExtResource("5_q1pwk")]
 position = Vector2(2531, 29)
 script = ExtResource("13_stalker_jump_only")
+health = 5
+health_max = 5
 jump_velocity = -450.0
 
 [node name="EnemyJump" parent="." unique_id=1378605014 instance=ExtResource("11_yhvi1")]
